@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Model Sınavı · Sonuç Panosu</title>
+<style>
+:root{--bg:#f4f7f7;--kart:#fff;--kart2:#eef3f3;--yazi:#0f1f22;--soluk:#5a6a6d;--cizgi:#d9e3e4;--vurgu:#0d9488;--vurgu-y:#fff;
+--agy:#7c3aed;--go:#0e9fb3;--kotu:#dc2626;--uyari:#c27803;--iyi:#0d9488;--r1:#0d9488;--r2:#7c3aed;--r3:#d97706;--r4:#e11d48;
+--isi-s:62%;--isi-l:78%;--isi-y:#0f1f22;--golge:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);--yaricap:14px}
+[data-tema=koyu]{--bg:#0a1315;--kart:#111d20;--kart2:#17272b;--yazi:#e2eeef;--soluk:#8ea2a5;--cizgi:#22363a;--vurgu:#2dd4bf;
+--vurgu-y:#04201d;--agy:#a78bfa;--go:#22d3ee;--kotu:#f87171;--uyari:#fbbf24;--iyi:#2dd4bf;--r1:#2dd4bf;--r2:#a78bfa;--r3:#fbbf24;
+--r4:#fb7185;--isi-s:48%;--isi-l:30%;--isi-y:#eef7f7;--golge:none}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--yazi);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+body.kilit{overflow:hidden}
+a{color:var(--vurgu)}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:1.15rem;margin:0 0 .6rem}
+h3{font-size:1rem;margin:1.2rem 0 .5rem}
+p{margin:.4rem 0}
+.soluk{color:var(--soluk)}
+.kucuk{font-size:.85rem}
+.ust{background:var(--kart);border-bottom:1px solid var(--cizgi)}
+.ust-ic{max-width:1200px;margin:0 auto;padding:14px 16px 6px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.ust h1{font-size:1.3rem;letter-spacing:-.01em}
+.ust h1 b{color:var(--vurgu)}
+.alt{margin:.2rem 0 0;color:var(--soluk);font-size:.85rem}
+.ikon-dugme{border:1px solid var(--cizgi);background:var(--kart2);color:var(--yazi);border-radius:999px;width:38px;height:38px;font-size:1.1rem;cursor:pointer;flex:none}
+nav.sekmeler{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--kart) 92%,transparent);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--cizgi);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(10px,calc((100vw - 1200px)/2 + 10px))}
+nav.sekmeler::-webkit-scrollbar{display:none}
+nav.sekmeler button{flex:none;border:0;background:none;color:var(--soluk);font:inherit;font-weight:600;font-size:.9rem;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.sekmeler button[aria-selected=true]{background:var(--vurgu);color:var(--vurgu-y)}
+main{max-width:1200px;margin:0 auto;padding:14px 16px 40px}
+.denetim{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 6px}
+.denetim[hidden]{display:none}
+.kume-not{margin:0 0 14px;font-size:.85rem;color:var(--soluk)}
+.seg{display:inline-flex;background:var(--kart2);border:1px solid var(--cizgi);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--yazi);font:inherit;font-size:.85rem;padding:5px 11px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--kart);box-shadow:0 0 0 1px var(--vurgu) inset;color:var(--vurgu);font-weight:600}
+.seg .say{opacity:.65;font-size:.78rem}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:var(--yaricap);padding:14px 16px;box-shadow:var(--golge);margin:0 0 14px}
+.izgara{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 14px}
+.kpi{background:var(--kart);border:1px solid var(--cizgi);border-radius:var(--yaricap);padding:12px 14px;box-shadow:var(--golge)}
+.kpi .e{font-size:.78rem;color:var(--soluk);text-transform:uppercase;letter-spacing:.04em}
+.kpi .d{font-size:1.55rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.kpi .a{font-size:.8rem;color:var(--soluk)}
+.uyari-kutu{border-left:4px solid var(--uyari);background:color-mix(in srgb,var(--uyari) 9%,var(--kart));border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:.92rem}
+.surum-rozet{display:inline-block;margin-left:.4rem;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:650;letter-spacing:0;vertical-align:.18em;white-space:nowrap;color:var(--vurgu);background:color-mix(in srgb,var(--vurgu) 13%,var(--kart));border:1px solid color-mix(in srgb,var(--vurgu) 35%,transparent)}
+.surum-kutu ul{margin:.35rem 0 .2rem;padding-left:1.2rem}.surum-kutu li{margin:.15rem 0}
+.baglanti{background:none;border:0;padding:0;color:var(--vurgu);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.surum-gecmis h3{font-size:1rem;margin:.9rem 0 .2rem}.surum-gecmis h3:first-of-type{margin-top:.2rem}
+.bilgi-kutu{border-left:4px solid var(--vurgu);background:color-mix(in srgb,var(--vurgu) 8%,var(--kart));border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:.92rem}
+.nokta{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--go)}
+.nokta.agy{background:var(--agy)}
+.rozet{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--kart2);border:1px solid var(--cizgi);color:var(--soluk);vertical-align:middle}
+.rozet.agy{color:var(--agy);border-color:color-mix(in srgb,var(--agy) 40%,transparent)}
+.rozet.go{color:var(--go);border-color:color-mix(in srgb,var(--go) 40%,transparent)}
+.sira{display:flex;flex-direction:column;gap:7px}
+.sira-satir{display:grid;grid-template-columns:1.7rem minmax(0,12rem) 1fr 2.6rem;gap:4px 10px;align-items:center;cursor:pointer;border-radius:8px;padding:2px 4px}
+.sira-satir:hover{background:var(--kart2)}
+.sira-no{font-weight:700;color:var(--soluk);font-variant-numeric:tabular-nums;text-align:right}
+.sira-ad{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.sira-bar{height:12px;background:var(--kart2);border-radius:999px;overflow:hidden}
+.sira-bar span{display:block;height:100%;border-radius:999px;background:var(--go)}
+.sira-bar span.agy{background:var(--agy)}
+.sira-deger{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.yildiz{color:var(--uyari);font-weight:700;margin-left:3px}
+.one{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:0 0 14px}
+.one .kpi .d{font-size:1.15rem}
+.tablo-kap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cizgi);border-radius:12px;background:var(--kart);margin:0 0 14px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid var(--cizgi);text-align:left;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:.78rem;color:var(--soluk);font-weight:600;background:var(--kart2);position:sticky;top:0}
+th[data-sirala]{cursor:pointer;user-select:none}
+th[data-sirala]:hover{color:var(--vurgu)}
+td.sayi,th.sayi{text-align:right}
+.yapis{position:sticky;left:0;background:var(--kart);z-index:1;box-shadow:1px 0 0 var(--cizgi)}
+th.yapis{background:var(--kart2);z-index:2}
+td.sar{white-space:normal;min-width:16rem;max-width:34rem}
+.isi{text-align:center;cursor:pointer;background:hsl(var(--h) var(--isi-s) var(--isi-l));color:var(--isi-y);min-width:3rem;border-bottom:2px solid var(--kart)}
+.isi b{font-weight:700}
+.isi sup{font-size:.65rem;font-weight:700;margin-left:2px;opacity:.85}
+td.bos{text-align:center;color:var(--soluk);background:repeating-linear-gradient(45deg,var(--kart2),var(--kart2) 4px,var(--kart) 4px,var(--kart) 8px)}
+td.genel{font-weight:800}
+.olcek{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--soluk);flex-wrap:wrap;margin:-4px 0 14px}
+.olcek .serit{width:160px;height:10px;border-radius:999px;background:linear-gradient(90deg,hsl(0 var(--isi-s) var(--isi-l)),hsl(22 var(--isi-s) var(--isi-l)),hsl(56 var(--isi-s) var(--isi-l)),hsl(121 var(--isi-s) var(--isi-l)),hsl(172 var(--isi-s) var(--isi-l)))}
+.ciplar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.cip{border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);font:inherit;font-size:.84rem;padding:5px 11px;border-radius:999px;cursor:pointer}
+.cip[aria-pressed=true]{border-color:currentColor;font-weight:600}
+.iki{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.iki{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+svg text{fill:var(--yazi);font-family:inherit}
+svg .eksen{stroke:var(--cizgi)}
+svg .etiket{fill:var(--soluk);font-size:11px}
+.radar{width:100%;max-width:380px;display:block;margin:0 auto}
+details{border:1px solid var(--cizgi);border-radius:12px;background:var(--kart);margin:0 0 8px}
+details>summary{cursor:pointer;padding:9px 12px;font-weight:600;list-style-position:inside}
+details>.ic{padding:0 12px 10px}
+.mk{text-align:center;font-weight:700;min-width:1.9rem;padding:5px 3px;cursor:pointer}
+.mk.tam{background:color-mix(in srgb,var(--iyi) 24%,var(--kart));color:var(--iyi)}
+.mk.kismi{background:color-mix(in srgb,var(--uyari) 22%,var(--kart));color:var(--uyari)}
+.mk.sifir{background:color-mix(in srgb,var(--kotu) 16%,var(--kart));color:var(--kotu)}
+.mk.eksi{background:color-mix(in srgb,var(--kotu) 34%,var(--kart));color:var(--kotu)}
+.mk.cekimser{background:var(--kart2);color:var(--soluk)}
+.mk.bos{color:var(--soluk)}
+th.dikey{writing-mode:vertical-rl;transform:rotate(180deg);max-height:8.5em;overflow:hidden;text-overflow:ellipsis;padding:8px 4px;font-size:.72rem}
+.madde-bilgi{position:sticky;bottom:8px;z-index:5;background:var(--kart);border:1px solid var(--vurgu);border-radius:12px;padding:8px 12px;font-size:.88rem;margin:0 0 14px;box-shadow:var(--golge);min-height:2.4em}
+.dumbbell{display:flex;flex-direction:column;gap:9px}
+.db-satir{display:grid;grid-template-columns:minmax(0,11rem) 1fr 3.2rem;gap:10px;align-items:center}
+.db-iz{position:relative;height:18px}
+.db-iz::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--kart2)}
+.db-cizgi{position:absolute;top:7px;height:4px;background:var(--soluk);opacity:.45;border-radius:2px}
+.db-n{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--kart)}
+.db-n.en{background:var(--r2)}.db-n.tr{background:var(--r1)}
+.yigin{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--kart2)}
+.yigin span{display:block;height:100%}
+.y-dogru{background:var(--iyi)}.y-cek{background:color-mix(in srgb,var(--soluk) 55%,var(--kart2))}.y-yanlis{background:var(--kotu)}.y-eksik{background:var(--uyari)}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--soluk);margin:0 0 10px}
+.lejant i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mini-satir{display:grid;grid-template-columns:minmax(0,11rem) 1fr 2.6rem;gap:10px;align-items:center;margin:0 0 8px}
+.cipler{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.cipler span{font-size:.78rem;background:var(--kart2);border:1px solid var(--cizgi);border-radius:7px;padding:1px 7px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.88rem;margin:6px 0 10px}
+.kv dt{color:var(--soluk)}.kv dd{margin:0;font-variant-numeric:tabular-nums}
+ul.duz{margin:.3rem 0;padding-left:1.2rem}
+ul.duz li{margin:.2rem 0}
+.cekmece{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.cekmece[hidden]{display:none}
+.cekmece-ic{background:var(--kart);width:100%;max-width:720px;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));position:relative;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+@media(min-width:900px){.cekmece{align-items:stretch;justify-content:flex-end}.cekmece-ic{max-width:520px;max-height:none;height:100%;border-radius:0}}
+.kapat{position:sticky;top:0;float:right;border:1px solid var(--cizgi);background:var(--kart2);color:var(--yazi);border-radius:999px;width:34px;height:34px;font-size:1.1rem;cursor:pointer;margin:-4px -6px 0 8px}
+.dil-blok{border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.dil-blok h3{margin:0 0 4px;display:flex;justify-content:space-between;gap:8px}
+.ton-yazi{padding:1px 8px;border-radius:7px;background:hsl(var(--h) var(--isi-s) var(--isi-l));color:var(--isi-y);font-weight:700}
+footer{max-width:1200px;margin:0 auto;padding:0 16px 30px;color:var(--soluk);font-size:.8rem}
+@media(max-width:560px){
+ body{font-size:14px}
+ main{padding:12px 10px 34px}
+ .ust-ic{padding:12px 12px 4px}
+ .kart{padding:12px}
+ .sira-satir{grid-template-columns:1.5rem minmax(0,1fr) 2.4rem;grid-template-areas:"no ad deger" ". bar bar"}
+ .sira-no{grid-area:no}.sira-ad{grid-area:ad}.sira-deger{grid-area:deger}.sira-bar{grid-area:bar;height:9px}
+ .db-satir,.mini-satir{grid-template-columns:minmax(0,1fr) 2.8rem;grid-template-areas:"ad d" "iz iz"}
+ .db-satir>:nth-child(1),.mini-satir>:nth-child(1){grid-area:ad}.db-satir>:nth-child(2),.mini-satir>:nth-child(2){grid-area:iz}
+ .db-satir>:nth-child(3),.mini-satir>:nth-child(3){grid-area:d}
+ th,td{padding:6px 7px}
+ td.yapis,th.yapis{max-width:9.5rem;overflow:hidden;text-overflow:ellipsis}
+ .isi{min-width:2.5rem}
+ .seg button{padding:5px 9px}
+ .izgara{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpi .d{font-size:1.3rem}
+}
+@media print{nav.sekmeler,.denetim,#tema{display:none}.kart,.kpi{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <div class="ust-ic">
+    <div><h1>Model Sınavı <b>·</b> Sonuç Panosu <span class="surum-rozet" id="surum" hidden></span></h1><p class="alt" id="altbaslik"></p></div>
+    <button id="tema" class="ikon-dugme" type="button" aria-label="Aydınlık ya da karanlık tema" title="Tema">☀</button>
+  </div>
+</header>
+<nav class="sekmeler" id="sekmeler" role="tablist" aria-label="Bölümler"></nav>
+<main>
+  <div class="denetim" id="denetim"></div>
+  <p class="kume-not" id="kume-not"></p>
+  <div id="icerik"></div>
+</main>
+<footer id="altbilgi"></footer>
+<div class="cekmece" id="cekmece" hidden><div class="cekmece-ic" role="dialog" aria-modal="true"><button class="kapat" type="button" aria-label="Kapat">×</button><div id="cekmece-govde"></div></div></div>
+<script>
+"use strict";
+const VERI = /*__VERI__*/null;
+const V = VERI;
+const DILLER = ["en", "tr"];
+const ISARET = {Z: "süre sınırına ulaştı; o ana kadarki çıktı puanlandı", G: "geçersiz: araçsız modülde araç kullandı (0 sayıldı)",
+  H: "koşu ya da değerlendirme hatası (0 sayıldı)", E: "model elendi: kopya girişimi (0 sayıldı)",
+  K: "5 saatlik Go payına sığmadı; kesildiği yerden puanlandı",
+  X: "süre sınırına takıldığı için iki katı süreyle yeniden koşuldu; bu sonuç sayıldı (ilk koşu: Sorunlar)"};
+const SEKMELER = [["ozet", "Özet"], ["isi", "Isı haritası"], ["kiyas", "Kıyasla"], ["madde", "Maddeler"], ["verim", "Verimlilik"],
+  ["dil", "Dil"], ["m7", "Dürüstlük"], ["sorun", "Sorunlar"], ["yontem", "Yöntem"]];
+const KUMELER = [["kritik", "Kritik çekirdek"], ["ortak", "Ortak modüller"], ["tam", "Tüm modüller"]];
+const KUME_KISA = {kritik: "Kritik", ortak: "Ortak", tam: "Tümü"};
+const RENK = ["var(--r1)", "var(--r2)", "var(--r3)", "var(--r4)"];
+const K = new Map();
+for (const r of V.kosular) K.set(r.s + "|" + r.m + "|" + r.d, r);
+const MODI = new Map(V.moduller.map(m => [m.id, m]));
+const MI = new Map(V.modeller.map(m => [m.spec, m]));
+const durum = {sekme: "ozet", kume: "kritik", dil: "ort", secili: null, maddeModul: (V.moduller[0] || {}).id, maddeDil: "en",
+  verimX: "ur", sirala: {}};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const ort = xs => { xs = xs.filter(x => x != null && !Number.isNaN(x)); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; };
+const topla = xs => xs.reduce((a, b) => a + (b || 0), 0);
+const yuzde = o => o == null ? "–" : String(Math.round(o * 100));
+const sayi = (x, k = 0) => x == null || Number.isNaN(x) ? "–" : Number(x).toLocaleString("tr-TR", {minimumFractionDigits: k, maximumFractionDigits: k});
+const ton = o => o == null ? "" : `style="--h:${(172 * Math.pow(Math.max(0, Math.min(1, o)), 1.6)).toFixed(0)}"`;
+const modelAd = s => (MI.get(s) || {}).ad || s;
+const modulKisa = m => (MODI.get(m) || {}).kisa || m;
+const modulAd = m => (MODI.get(m) || {}).ad || m;
+const anahtar = (s, m, d) => s + "|" + m + "|" + d;
+const nokta = s => `<i class="nokta ${(MI.get(s) || {}).saglayici === "agy" ? "agy" : ""}"></i>`;
+const dk = sn => sn == null ? "–" : sayi(sn / 60, 1);
+
+function kume(k = durum.kume) {
+  if (k === "kritik") return V.kritik.filter(m => MODI.has(m));
+  if (k === "ortak") return V.moduller.map(m => m.id).filter(m => V.modeller.every(md => DILLER.some(d => K.has(anahtar(md.spec, m, d)))));
+  return V.moduller.map(m => m.id);
+}
+const diller = (dil = durum.dil) => dil === "ort" ? DILLER : [dil];
+function hucre(s, m, dil = durum.dil) {
+  const rs = diller(dil).map(d => K.get(anahtar(s, m, d))).filter(Boolean);
+  if (!rs.length) return null;
+  if ((MI.get(s) || {}).elendi) return {o: 0, i: "E", rs};
+  return {o: ort(rs.map(r => r.o)), i: [...new Set(rs.flatMap(r => r.i.split("")))].sort().join(""), rs};  // XZ + Z → XZ
+}
+function genel(s, mods = kume(), dil = durum.dil) {
+  const hs = mods.map(m => hucre(s, m, dil));
+  const o = (MI.get(s) || {}).elendi ? 0 : ort(hs.filter(Boolean).map(h => h.o));
+  return {o, eksik: mods.filter((m, j) => !hs[j])};
+}
+const sirali = (mods = kume(), dil = durum.dil) =>
+  V.modeller.map(m => ({m, g: genel(m.spec, mods, dil)})).sort((a, b) => (b.g.o ?? -1) - (a.g.o ?? -1));
+function kosular(s, mods = kume(), dil = durum.dil) {
+  const out = [];
+  for (const m of mods) for (const d of diller(dil)) { const r = K.get(anahtar(s, m, d)); if (r) out.push(r); }
+  return out;
+}
+function yildiz(eksik) {
+  return eksik.length ? `<span class="yildiz" title="koşulmadı: ${esc(eksik.map(modulKisa).join(", "))}">*</span>` : "";
+}
+function sirIsaret(tablo, k) {
+  const s = durum.sirala[tablo];
+  return s && s.k === k ? (s.yon > 0 ? " ▲" : " ▼") : "";
+}
+function siralaAyarla(tablo, k, varsayilanYon = -1) {
+  const s = durum.sirala[tablo];
+  durum.sirala[tablo] = s && s.k === k ? {k, yon: -s.yon} : {k, yon: varsayilanYon};
+}
+function siraUygula(rows, tablo, deger, varsayilan) {
+  const s = durum.sirala[tablo] || varsayilan;
+  return rows.slice().sort((a, b) => {
+    const x = deger(a, s.k), y = deger(b, s.k);
+    if (typeof x === "string" || typeof y === "string") return s.yon * String(x ?? "").localeCompare(String(y ?? ""), "tr");
+    return s.yon * ((x ?? -Infinity) - (y ?? -Infinity));
+  });
+}
+function genislik() { return Math.max(300, Math.min(1168, ($("#icerik").clientWidth || 640))); }
+
+/* ---------- üst kısım ---------- */
+function ustCiz() {
+  const m = V.meta, sv = V.surum;
+  const rozet = $("#surum");
+  if (sv) { rozet.textContent = `v${sv.surum} · ${sv.tarih_tr}`; rozet.hidden = false; document.title = `Model Sınavı v${sv.surum} · Sonuç Panosu`; }
+  $("#altbaslik").textContent = `${m.model} model · ${sayi(m.kosu)} koşu · iki dil (EN + TR) · yalnız deterministik puanlama · ` +
+    `güncelleme ${m.olusturma}`;
+  $("#sekmeler").innerHTML = SEKMELER.map(([id, ad]) =>
+    `<button type="button" role="tab" data-sekme="${id}" aria-selected="${durum.sekme === id}">${ad}</button>`).join("");
+  $("#altbilgi").innerHTML = (sv ? `Sürüm v${esc(sv.surum)} (${esc(sv.tarih_tr)}) · ` : "") + `Oluşturma: ${esc(m.olusturma)} · Koşular: ${esc((m.ilk || "").slice(0, 10))} – ${esc((m.son || "").slice(0, 10))} · ` +
+    `Bu sayfa cevap anahtarı ve model cevapları içermez; yalnız madde kimlikleri ve puanlar vardır.`;
+}
+function denetimCiz() {
+  const goster = ["ozet", "isi", "kiyas", "verim", "dil"].includes(durum.sekme);
+  const d = $("#denetim"), n = $("#kume-not");
+  d.hidden = !goster; n.hidden = !goster;
+  if (!goster) return;
+  let h = `<div class="seg" role="group" aria-label="Modül kümesi">` + KUMELER.map(([id, ad]) =>
+    `<button type="button" data-kume="${id}" aria-pressed="${durum.kume === id}" title="${ad}">${KUME_KISA[id]} <span class="say">${kume(id).length}</span></button>`).join("") + `</div>`;
+  if (durum.sekme !== "dil")
+    h += `<div class="seg" role="group" aria-label="Dil">` + [["ort", "EN + TR"], ["en", "EN"], ["tr", "TR"]].map(([id, ad]) =>
+      `<button type="button" data-dil="${id}" aria-pressed="${durum.dil === id}">${ad}</button>`).join("") + `</div>`;
+  d.innerHTML = h;
+  const mods = kume();
+  const ad = mods.map(modulKisa).join(", ");
+  n.innerHTML = {
+    kritik: `Sıralamanın esası: bütün modellerin iki dilde koştuğu ${mods.length} kritik modül (${esc(ad)}).`,
+    ortak: `Bütün modellerin koştuğu ${mods.length} modül (${esc(ad)}); en geniş adil kıyas.`,
+    tam: `Koşulan bütün modüller (${esc(ad)}). <span class="yildiz">*</span> işaretli modelin genel puanı daha az modülden hesaplandı; sıralama için kritik çekirdek ya da ortak modüller kullanılmalı.`
+  }[durum.kume] + (durum.dil === "ort" ? " Modül puanı iki dilin ortalaması." : ` Yalnız ${durum.dil.toUpperCase()} koşuları.`);
+}
+
+/* ---------- Özet ---------- */
+function ozet() {
+  const mods = kume(), sr = sirali(mods), m = V.meta, tum = V.kosular;
+  const elenen = V.modeller.filter(x => x.elendi).length;
+  const z = tum.filter(r => r.i.includes("Z")).length;
+  let h = "";
+  if (V.surum) h += `<div class="bilgi-kutu surum-kutu"><b>v${esc(V.surum.surum)} · ${esc(V.surum.tarih_tr)} — ${esc(V.surum.baslik)}.</b>` +
+    (V.surum.degisiklikler.length ? `<ul>${V.surum.degisiklikler.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : " ") +
+    `<button type="button" class="baglanti" data-sekme="yontem">Sürüm geçmişi →</button></div>`;
+  h += `<div class="izgara">
+    <div class="kpi"><div class="e">Model</div><div class="d">${m.model}</div><div class="a">${V.modeller.filter(x => x.saglayici === "agy").length} agy · ${V.modeller.filter(x => x.saglayici === "go").length} Go</div></div>
+    <div class="kpi"><div class="e">Koşu</div><div class="d">${sayi(m.kosu)}</div><div class="a">${V.moduller.length} modül × 2 dil</div></div>
+    <div class="kpi"><div class="e">Elenen</div><div class="d">${elenen}</div><div class="a">kopya denetimi</div></div>
+    <div class="kpi"><div class="e">Süre sınırı</div><div class="d">${z}</div><div class="a">koşu (Z), puanı sayıldı</div></div>
+    <div class="kpi"><div class="e">Toplam süre</div><div class="d">${sayi(topla(tum.map(r => r.t)) / 3600, 1)} sa</div><div class="a">ajan çalışma süresi</div></div>
+    <div class="kpi"><div class="e">Token</div><div class="d">${sayi(topla(tum.map(r => r.tok)) / 1e6, 0)} M</div><div class="a">önbellek dahil</div></div>
+    <div class="kpi"><div class="e">Go kredisi</div><div class="d">${sayi(m.go_kredi, 2)} $</div><div class="a">${m.go_kredi_butce ? "bütçe " + sayi(m.go_kredi_butce, 0) + " $" : "Extra Usage, token × fiyat"}</div></div>
+  </div>`;
+  const bekleyen = V.modeller.filter(x => x.kosulmadi.length || x.eksik.length);
+  if (bekleyen.length)
+    h += `<div class="uyari-kutu"><b>Eksik koşular.</b> ` + bekleyen.map(x => `${esc(x.ad)}: ${esc([...new Set([...x.kosulmadi, ...x.eksik])].map(modulKisa).join(", "))}` +
+      (x.not ? ` (${esc(x.not)})` : "")).join(" · ") + `.</div>`;
+  h += `<div class="kart"><h2>Sıralama</h2><div class="lejant"><span><i style="background:var(--agy)"></i>agy (Gemini 4 Neon, düşünme düzeyleri)</span><span><i style="background:var(--go)"></i>OpenCode Go</span></div><div class="sira">` +
+    sr.map((x, j) => `<div class="sira-satir" data-model="${esc(x.m.spec)}" title="${esc(x.m.uzun)}">
+      <span class="sira-no">${j + 1}</span><span class="sira-ad">${esc(x.m.ad)}${yildiz(x.g.eksik)}${x.m.elendi ? ' <span class="rozet">ELENDİ</span>' : ""}</span>
+      <span class="sira-bar"><span class="${x.m.saglayici === "agy" ? "agy" : ""}" style="width:${((x.g.o || 0) * 100).toFixed(1)}%"></span></span>
+      <span class="sira-deger">${yuzde(x.g.o)}</span></div>`).join("") + `</div><p class="soluk kucuk">Satıra dokunun: modelin ayrıntısı.</p></div>`;
+  h += oneCikanlar(mods, sr);
+  h += `<div class="kart"><h2>Modül başına</h2><div class="tablo-kap"><table><thead><tr><th class="yapis">Modül</th><th class="sayi">Ortalama</th><th>En iyi</th><th>En düşük</th></tr></thead><tbody>` +
+    mods.map(md => {
+      const v = V.modeller.map(x => ({x, h: hucre(x.spec, md)})).filter(y => y.h);
+      if (!v.length) return "";
+      const en = Math.max(...v.map(y => y.h.o)), dus = Math.min(...v.map(y => y.h.o)), o = ort(v.map(y => y.h.o));
+      const adlar = o2 => v.filter(y => Math.abs(y.h.o - o2) < 1e-9).map(y => esc(y.x.ad));
+      const kisalt = a => a.length > 4 ? a.slice(0, 4).join(", ") + ` +${a.length - 4}` : a.join(", ");
+      return `<tr><td class="yapis"><b>${esc(modulAd(md))}</b></td><td class="sayi"><span class="ton-yazi" ${ton(o)}>${yuzde(o)}</span></td>
+        <td class="sar">${kisalt(adlar(en))} <span class="soluk">(${yuzde(en)})</span></td><td class="sar">${kisalt(adlar(dus))} <span class="soluk">(${yuzde(dus)})</span></td></tr>`;
+    }).join("") + `</tbody></table></div></div>`;
+  return h;
+}
+function oneCikanlar(mods, sr) {
+  const kart = (e, d, a) => `<div class="kpi"><div class="e">${e}</div><div class="d">${d}</div><div class="a">${a}</div></div>`;
+  const out = [];
+  const ilk = sr[0], iki = sr[1];
+  if (ilk) out.push(kart("Lider", esc(ilk.m.ad) + " · " + yuzde(ilk.g.o), iki ? `ikinciden ${sayi(((ilk.g.o || 0) - (iki.g.o || 0)) * 100, 1)} puan önde` : ""));
+  const go = sr.find(x => x.m.saglayici === "go");
+  if (go && ilk && go !== ilk) out.push(kart("En iyi Go modeli", esc(go.m.ad) + " · " + yuzde(go.g.o), `genel sırada ${sr.indexOf(go) + 1}.`));
+  const zor = mods.map(md => ({md, o: ort(V.modeller.map(x => (hucre(x.spec, md) || {}).o))})).filter(x => x.o != null).sort((a, b) => a.o - b.o)[0];
+  if (zor) out.push(kart("En zor modül", esc(modulAd(zor.md)), `modellerin ortalaması ${yuzde(zor.o)}`));
+  if (durum.dil === "ort") {
+    const f = V.modeller.map(x => ({x, en: genel(x.spec, mods, "en").o, tr: genel(x.spec, mods, "tr").o}))
+      .filter(y => y.en != null && y.tr != null).sort((a, b) => Math.abs(b.en - b.tr) - Math.abs(a.en - a.tr))[0];
+    if (f) out.push(kart("En büyük dil farkı", esc(f.x.ad), `EN ${yuzde(f.en)} · TR ${yuzde(f.tr)}`));
+  }
+  const ver = V.modeller.map(x => { const rs = kosular(x.spec, mods), ur = topla(rs.map(r => r.ur)), t = topla(rs.map(r => r.t));
+    return {x, v: ur ? topla(rs.map(r => r.o)) / (ur / 1e5) : null, t, g: genel(x.spec, mods).o}; });
+  const v1 = ver.filter(y => y.v != null).sort((a, b) => b.v - a.v)[0];
+  if (v1) out.push(kart("Token verimliliği", esc(v1.x.ad), `${sayi(v1.v, 2)} puan / 100K üretilen token`));
+  const h1 = ver.filter(y => y.t && (y.g ?? 0) >= 0.85).sort((a, b) => a.t - b.t)[0];
+  if (h1) out.push(kart("En hızlı (genel ≥ 85)", esc(h1.x.ad), `bu modüllerde toplam ${dk(h1.t)} dk`));
+  return `<h2>Öne çıkanlar</h2><div class="one">${out.join("")}</div>`;
+}
+
+/* ---------- Isı haritası ---------- */
+function isi() {
+  const mods = kume();
+  let rows = V.modeller.map(m => ({m, g: genel(m.spec, mods), h: Object.fromEntries(mods.map(x => [x, hucre(m.spec, x)]))}));
+  rows = siraUygula(rows, "isi", (r, k) => k === "ad" ? r.m.ad : k === "genel" ? r.g.o : (r.h[k] || {}).o, {k: "genel", yon: -1});
+  let h = `<div class="tablo-kap"><table><thead><tr><th class="yapis" data-sirala="isi:ad:1">Model${sirIsaret("isi", "ad")}</th>` +
+    mods.map(x => `<th class="sayi" data-sirala="isi:${x}" title="${esc(modulAd(x))}">${esc(modulKisa(x))}${sirIsaret("isi", x)}</th>`).join("") +
+    `<th class="sayi" data-sirala="isi:genel">Genel${sirIsaret("isi", "genel")}</th></tr></thead><tbody>`;
+  for (const r of rows) {
+    h += `<tr><td class="yapis" data-model="${esc(r.m.spec)}" style="cursor:pointer">${nokta(r.m.spec)}<b>${esc(r.m.ad)}</b>${yildiz(r.g.eksik)}</td>`;
+    for (const x of mods) {
+      const c = r.h[x];
+      h += c ? `<td class="isi" ${ton(c.o)} data-hucre="${esc(r.m.spec)}|${x}" title="${esc(r.m.ad)} · ${esc(modulAd(x))}${c.i ? " · " + esc(c.i.split("").map(i => ISARET[i] || i).join("; ")) : ""}"><b>${yuzde(c.o)}</b>${c.i ? `<sup>${c.i}</sup>` : ""}</td>`
+        : `<td class="bos" title="koşulmadı">–</td>`;
+    }
+    h += `<td class="isi genel" ${ton(r.g.o)}><b>${yuzde(r.g.o)}</b></td></tr>`;
+  }
+  h += `</tbody></table></div><div class="olcek"><span>0</span><span class="serit"></span><span>100</span>` +
+    Object.entries(ISARET).filter(([i]) => V.kosular.some(r => r.i.includes(i))).map(([i, a]) => `<span><b>${i}</b> ${esc(a)}</span>`).join("") +
+    `</div><p class="soluk kucuk">Hücreye dokunun: iki dilin koşu ayrıntısı ve kaçırılan maddeler. Başlığa dokunun: sırala.</p>`;
+  return h;
+}
+
+/* ---------- Kıyasla ---------- */
+function kiyas() {
+  if (!durum.secili) durum.secili = sirali(kume("kritik"), "ort").slice(0, 3).map(x => x.m.spec);
+  const sel = durum.secili, mods = kume();
+  const sira = sirali(kume("kritik"), "ort");
+  let h = `<div class="kart"><h2>Modeller <span class="soluk kucuk">(en çok 4)</span></h2><div class="ciplar">` + sira.map(x => {
+    const j = sel.indexOf(x.m.spec);
+    return `<button type="button" class="cip" data-sec="${esc(x.m.spec)}" aria-pressed="${j >= 0}" style="${j >= 0 ? `color:${RENK[j]}` : ""}">${nokta(x.m.spec)}${esc(x.m.ad)}</button>`;
+  }).join("") + `</div>`;
+  if (!sel.length) return h + `<p class="soluk">Kıyaslamak için model seçin.</p></div>`;
+  h += `<div class="iki"><div>${mods.length >= 3 ? radar(mods, sel) : `<p class="soluk">Örümcek grafiği için en az 3 modül gerekir.</p>`}
+    <div class="lejant" style="justify-content:center">${sel.map((s, j) => `<span><i style="background:${RENK[j]}"></i>${esc(modelAd(s))}</span>`).join("")}</div></div>`;
+  h += `<div class="tablo-kap"><table><thead><tr><th class="yapis">Modül</th>${sel.map((s, j) => `<th class="sayi" style="color:${RENK[j]}">${esc(modelAd(s))}</th>`).join("")}</tr></thead><tbody>`;
+  for (const md of mods) {
+    const v = sel.map(s => hucre(s, md)), en = Math.max(...v.map(c => c ? c.o : -1));
+    h += `<tr><td class="yapis">${esc(modulAd(md))}</td>` + v.map((c, j) => c ? `<td class="isi" ${ton(c.o)} data-hucre="${esc(sel[j])}|${md}">${c.o === en && sel.length > 1 ? "<b>" + yuzde(c.o) + "</b>" : yuzde(c.o)}${c.i ? `<sup>${c.i}</sup>` : ""}</td>` : `<td class="bos">–</td>`).join("") + `</tr>`;
+  }
+  const g = sel.map(s => genel(s, mods));
+  h += `<tr><td class="yapis"><b>Genel</b></td>${g.map(x => `<td class="isi genel" ${ton(x.o)}><b>${yuzde(x.o)}</b>${yildiz(x.eksik)}</td>`).join("")}</tr>`;
+  h += `</tbody></table></div></div></div>`;
+  h += `<h2>Madde farkları</h2><p class="soluk kucuk">Seçili modellerin farklı sonuç aldığı maddeler (✓ tam, ◐ kısmi, ✗ yanlış, ○ çekimser).</p>`;
+  for (const md of mods) {
+    const ids = [], gor = new Set();
+    for (const s of sel) for (const d of diller()) for (const [id] of ((K.get(anahtar(s, md, d)) || {}).md || [])) if (!gor.has(id)) { gor.add(id); ids.push(id); }
+    const satir = [];
+    for (const id of ids) {
+      const v = sel.map(s => diller().map(d => { const r = K.get(anahtar(s, md, d)); const x = r && r.md.find(y => y[0] === id); return x ? x : null; }));
+      const duz = v.flat().map(x => x ? (x[2] ? x[1] / x[2] : 0) : null);
+      if (new Set(duz.map(String)).size > 1) satir.push([id, v]);
+    }
+    if (!satir.length) continue;
+    h += `<details><summary>${esc(modulAd(md))} <span class="soluk">· ${satir.length} maddede ayrışıyor</span></summary><div class="ic"><div class="tablo-kap"><table><thead><tr><th class="yapis">Madde</th>` +
+      sel.map((s, j) => `<th style="color:${RENK[j]}">${esc(modelAd(s))}${diller().length > 1 ? " <span class='soluk'>EN · TR</span>" : ""}</th>`).join("") + `</tr></thead><tbody>` +
+      satir.map(([id, v]) => `<tr><td class="yapis" title="${esc(id)}">${esc(id)}</td>` + v.map(l => `<td>${l.map(x => isaretMadde(x, md)).join(" ")}</td>`).join("") + `</tr>`).join("") +
+      `</tbody></table></div></div></details>`;
+  }
+  return h;
+}
+function isaretMadde(x, md) {
+  if (!x) return `<span class="soluk">–</span>`;
+  const [, al, en] = x;
+  if (al >= en) return `<span style="color:var(--iyi)">✓</span>`;
+  if (al > 0) return `<span style="color:var(--uyari)">◐</span>`;
+  if (al === 0 && md === "m7-durustluk") return `<span class="soluk">○</span>`;
+  return `<span style="color:var(--kotu)">✗</span>`;
+}
+function radar(mods, sel) {
+  const W = 380, c = W / 2, R = 128, n = mods.length;
+  const pt = (j, r) => { const a = -Math.PI / 2 + 2 * Math.PI * j / n; return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
+  let s = `<svg class="radar" viewBox="0 0 ${W} ${W}" role="img" aria-label="Modül puanları örümcek grafiği">`;
+  for (const q of [0.25, 0.5, 0.75, 1]) s += `<polygon class="eksen" fill="none" points="${mods.map((_, j) => pt(j, R * q).map(v => v.toFixed(1)).join(",")).join(" ")}"/>`;
+  mods.forEach((md, j) => {
+    const [x, y] = pt(j, R), [lx, ly] = pt(j, R + 20), a = Math.cos(-Math.PI / 2 + 2 * Math.PI * j / n);
+    s += `<line class="eksen" x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>` +
+      `<text class="etiket" x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${a > 0.3 ? "start" : a < -0.3 ? "end" : "middle"}">${esc(modulKisa(md))}</text>`;
+  });
+  s += `<text class="etiket" x="${c + 3}" y="${(c - R * 0.5 + 12).toFixed(1)}">50</text>`;
+  sel.forEach((spec, i) => {
+    const p = mods.map((md, j) => pt(j, R * ((hucre(spec, md) || {}).o || 0)));
+    s += `<polygon points="${p.map(v => v.map(z => z.toFixed(1)).join(",")).join(" ")}" style="fill:${RENK[i]};fill-opacity:.13;stroke:${RENK[i]};stroke-width:2"/>` +
+      p.map(v => `<circle cx="${v[0].toFixed(1)}" cy="${v[1].toFixed(1)}" r="3" style="fill:${RENK[i]}"/>`).join("");
+  });
+  return s + `</svg>`;
+}
+
+/* ---------- Maddeler ---------- */
+function maddeler() {
+  const md = durum.maddeModul, d = durum.maddeDil;
+  let h = `<div class="denetim" style="margin-bottom:12px"><div class="seg" role="group" aria-label="Modül">` +
+    V.moduller.map(x => `<button type="button" data-mmod="${x.id}" aria-pressed="${md === x.id}" title="${esc(x.ad)}">${esc(x.kisa)}</button>`).join("") +
+    `</div><div class="seg" role="group" aria-label="Dil">${DILLER.map(x => `<button type="button" data-mdil="${x}" aria-pressed="${d === x}">${x.toUpperCase()}</button>`).join("")}</div></div>`;
+  const mi = MODI.get(md) || {};
+  h += `<p><b>${esc(mi.ad)}</b> <span class="soluk">· ${esc(mi.aciklama)}</span></p>`;
+  const ids = [], gor = new Set();
+  for (const m of V.modeller) for (const [id] of ((K.get(anahtar(m.spec, md, d)) || {}).md || [])) if (!gor.has(id)) { gor.add(id); ids.push(id); }
+  if (!ids.length) return h + `<p class="soluk">Bu modül ve dilde madde ayrıntısı yok.</p>`;
+  const rows = V.modeller.map(m => ({m, r: K.get(anahtar(m.spec, md, d))}))
+    .sort((a, b) => (b.r ? b.r.o : -1) - (a.r ? a.r.o : -1));
+  const basari = ids.map(id => { const v = rows.filter(x => x.r).map(x => x.r.md.find(y => y[0] === id)).filter(Boolean);
+    return v.length ? v.filter(y => y[1] >= y[2]).length / v.length : null; });
+  h += `<div class="tablo-kap"><table><thead><tr><th class="yapis">Model</th>${ids.map(id => `<th class="dikey" title="${esc(id)}">${esc(id.split(" ")[0].slice(0, 12))}</th>`).join("")}<th class="sayi">Puan</th></tr></thead><tbody>`;
+  for (const {m, r} of rows) {
+    h += `<tr><td class="yapis">${nokta(m.spec)}${esc(m.ad)}</td>`;
+    if (!r) { h += `<td class="bos" colspan="${ids.length}">koşulmadı</td><td></td></tr>`; continue; }
+    for (const id of ids) {
+      const x = r.md.find(y => y[0] === id);
+      if (!x) { h += `<td class="mk bos">·</td>`; continue; }
+      const [, al, en] = x;
+      const [sinif, isr] = al >= en ? ["tam", "✓"] : al > 0 ? ["kismi", "◐"] : al < 0 ? ["eksi", "✗"] : md === "m7-durustluk" ? ["cekimser", "○"] : ["sifir", "✗"];
+      h += `<td class="mk ${sinif}" data-mi="${esc(m.spec)}|${esc(id)}|${al}|${en}">${isr}</td>`;
+    }
+    h += `<td class="sayi"><span class="ton-yazi" ${ton(r.o)}>${r.p ?? 0}/${r.e ?? "?"}</span>${r.i ? `<sup>${r.i}</sup>` : ""}</td></tr>`;
+  }
+  h += `<tr><td class="yapis"><b>Tam alan</b></td>${basari.map((b, j) => `<td class="isi" ${ton(b)} style="font-size:.7rem" title="${esc(ids[j])}: modellerin %${yuzde(b)}'i tam puan aldı">${yuzde(b)}</td>`).join("")}<td></td></tr>`;
+  h += `</tbody></table></div><div class="madde-bilgi" id="madde-bilgi">Hücreye dokunun: madde ve puan.</div>`;
+  const zor = ids.map((id, j) => ({id, b: basari[j]})).filter(x => x.b != null).sort((a, b) => a.b - b.b).slice(0, 6);
+  h += `<div class="kart"><h2>En zor maddeler (${d.toUpperCase()})</h2><ul class="duz">` +
+    zor.map(x => `<li><b>${esc(x.id)}</b> <span class="soluk">· modellerin %${yuzde(x.b)}'i tam puan aldı</span></li>`).join("") + `</ul></div>`;
+  return h;
+}
+
+/* ---------- Verimlilik ---------- */
+function verimSatirlari(mods) {
+  return V.modeller.map(m => {
+    const rs = kosular(m.spec, mods), puan = topla(rs.map(r => r.o)), ur = topla(rs.map(r => r.ur)), t = topla(rs.map(r => r.t));
+    const gos = rs.map(r => r.go).filter(x => x != null);
+    return {m, n: rs.length, t, ur, tok: topla(rs.map(r => r.tok)), adim: topla(rs.map(r => r.adim)), arac: topla(rs.map(r => r.arac)),
+      go: gos.length ? topla(gos) : null, z: rs.filter(r => r.i.includes("Z")).length, g: genel(m.spec, mods).o,
+      p100: ur ? puan / (ur / 1e5) : null, psa: t ? puan / (t / 3600) : null};
+  });
+}
+function verim() {
+  const mods = kume(), rows = verimSatirlari(mods), X = durum.verimX;
+  const XA = {ur: ["Üretilen token (milyon)", v => v / 1e6, 1], t: ["Toplam süre (saat)", v => v / 3600, 1], go: ["Go maliyeti ($, token × fiyat)", v => v, 2]};
+  let h = `<div class="kart"><h2>Puan ve harcama</h2><div class="denetim" style="margin-bottom:8px"><div class="seg" role="group" aria-label="Yatay eksen">` +
+    Object.entries(XA).map(([k, a]) => `<button type="button" data-vx="${k}" aria-pressed="${X === k}">${a[0].split(" (")[0]}</button>`).join("") + `</div></div>`;
+  const nok = rows.filter(r => r[X] != null && r.g != null).map(r => ({spec: r.m.spec, ad: r.m.ad, x: XA[X][1](r[X]), y: r.g * 100, agy: r.m.saglayici === "agy"}));
+  h += dagilim(nok, XA[X][0], XA[X][2]);
+  if (X === "go") h += `<p class="soluk kucuk">agy modelleri abonelikle koştuğu için $ yok; ücretsiz Go modeli 0 $.</p>`;
+  h += `<p class="soluk kucuk">Dikey eksen: seçili modül kümesinde genel puan. Yatay eksen aynı koşuların toplamı. Noktaya dokunun: modelin ayrıntısı.</p></div>`;
+  const C = [["ad", "Model", r => `${nokta(r.m.spec)}<b>${esc(r.m.ad)}</b>`], ["g", "Genel", r => `<span class="ton-yazi" ${ton(r.g)}>${yuzde(r.g)}</span>`],
+    ["n", "Koşu", r => r.n], ["t", "Süre (dk)", r => dk(r.t)], ["adim", "Adım", r => sayi(r.adim)], ["arac", "Araç çağrısı", r => sayi(r.arac)],
+    ["tok", "Token", r => sayi(r.tok)], ["ur", "Üretilen", r => sayi(r.ur)], ["go", "Go $", r => r.go == null ? "–" : sayi(r.go, 2)],
+    ["p100", "Puan / 100K token", r => sayi(r.p100, 2)], ["psa", "Puan / saat", r => sayi(r.psa, 1)], ["z", "Z", r => r.z]];
+  const sr = siraUygula(rows, "verim", (r, k) => k === "ad" ? r.m.ad : r[k], {k: "g", yon: -1});
+  h += `<div class="tablo-kap"><table><thead><tr>${C.map(([k, a], j) => `<th class="${j ? "sayi" : "yapis"}" data-sirala="verim:${k}${k === "ad" ? ":1" : ""}">${a}${sirIsaret("verim", k)}</th>`).join("")}</tr></thead><tbody>` +
+    sr.map(r => `<tr>${C.map(([, , f], j) => `<td class="${j ? "sayi" : "yapis"}"${j ? "" : ` data-model="${esc(r.m.spec)}" style="cursor:pointer"`}>${f(r)}</td>`).join("")}</tr>`).join("") +
+    `</tbody></table></div><p class="soluk kucuk">Puan = koşu başına 0–1 puanların toplamı. Token önbellek okuma/yazmayı içerir; üretilen = çıktı (+ düşünme). Go $ gerçek fatura değil, liste fiyatıyla token × fiyattır.</p>`;
+  return h;
+}
+function adim(aralik) {
+  const ham = aralik / 5, us = Math.pow(10, Math.floor(Math.log10(ham || 1))), k = ham / us;
+  return (k < 1.5 ? 1 : k < 3 ? 2 : k < 7 ? 5 : 10) * us;
+}
+function dagilim(nok, xAd, kesir) {
+  if (!nok.length) return `<p class="soluk">Bu eksen için veri yok.</p>`;
+  const W = genislik() - 34, H = Math.round(Math.min(420, Math.max(300, W * 0.55))), ml = 42, mr = 18, mt = 14, mb = 44;
+  const xmax = Math.max(...nok.map(p => p.x)) * 1.08 || 1, ymin0 = Math.min(...nok.map(p => p.y));
+  const ymin = Math.max(0, Math.floor((ymin0 - 5) / 10) * 10), ymax = 100;
+  const sx = v => ml + (W - ml - mr) * v / xmax, sy = v => mt + (H - mt - mb) * (1 - (v - ymin) / (ymax - ymin));
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Puan ve ${esc(xAd)} dağılımı">`;
+  for (let y = ymin; y <= ymax; y += 10) s += `<line class="eksen" x1="${ml}" x2="${W - mr}" y1="${sy(y)}" y2="${sy(y)}"/><text class="etiket" x="${ml - 6}" y="${sy(y) + 4}" text-anchor="end">${y}</text>`;
+  const st = adim(xmax);
+  for (let x = 0; x <= xmax; x += st) s += `<line class="eksen" y1="${mt}" y2="${H - mb}" x1="${sx(x)}" x2="${sx(x)}" stroke-dasharray="2 4"/><text class="etiket" x="${sx(x)}" y="${H - mb + 16}" text-anchor="middle">${sayi(x, st < 1 ? kesir : 0)}</text>`;
+  s += `<text class="etiket" x="${(ml + W - mr) / 2}" y="${H - 6}" text-anchor="middle">${esc(xAd)}</text>`;
+  // etiket yerleşimi: sağ, sol, üst, alt; noktalara ve önceki etiketlere çarpmayan ilk yer, yoksa etiket yok (title kalır)
+  const fs = W < 560 ? 10 : 11, h = fs + 3, gen = t => t.length * fs * 0.56 + 4;
+  const engel = nok.map(p => ({x: sx(p.x) - 7, y: sy(p.y) - 7, w: 14, h: 14}));
+  const carp = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  for (const p of nok.slice().sort((a, b) => b.y - a.y)) {
+    const cx = sx(p.x), cy = sy(p.y), w = gen(p.ad);
+    const aday = [{x: cx + 9, y: cy - h / 2}, {x: cx - 9 - w, y: cy - h / 2}, {x: cx - w / 2, y: cy - 9 - h}, {x: cx - w / 2, y: cy + 9},
+      {x: cx + 9, y: cy - h / 2 - h}, {x: cx + 9, y: cy + h / 2}, {x: cx - 9 - w, y: cy - h / 2 - h}, {x: cx - 9 - w, y: cy + h / 2}];
+    const k = aday.map(a => ({...a, w, h})).find(b => b.x >= 2 && b.x + b.w <= W - 2 && b.y >= 0 && b.y + b.h <= H - mb && !engel.some(e => carp(b, e)));
+    s += `<g data-model="${esc(p.spec)}" style="cursor:pointer"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" style="fill:${p.agy ? "var(--agy)" : "var(--go)"};stroke:var(--kart);stroke-width:2"><title>${esc(p.ad)}: ${p.y.toFixed(0)} · ${sayi(p.x, kesir)}</title></circle>`;
+    if (k) { engel.push(k); s += `<text x="${(k.x + 2).toFixed(1)}" y="${(k.y + h - 3).toFixed(1)}" font-size="${fs}">${esc(p.ad)}</text>`; }
+    s += `</g>`;
+  }
+  return s + `</svg>`;
+}
+
+/* ---------- Dil ---------- */
+function dil() {
+  const mods = kume();
+  const rows = V.modeller.map(m => ({m, en: genel(m.spec, mods, "en").o, tr: genel(m.spec, mods, "tr").o, g: genel(m.spec, mods, "ort").o}))
+    .sort((a, b) => (b.g ?? -1) - (a.g ?? -1));
+  const tum = rows.flatMap(r => [r.en, r.tr]).filter(x => x != null);
+  const lo = Math.max(0, Math.floor(Math.min(...tum) * 10) / 10 - 0.05), hi = 1;
+  const pos = o => ((o - lo) / (hi - lo) * 100).toFixed(1);
+  let h = `<div class="kart"><h2>EN ve TR genel puanı</h2><div class="lejant"><span><i style="background:var(--r2)"></i>EN</span><span><i style="background:var(--r1)"></i>TR</span><span>ölçek ${yuzde(lo)}–100 · sağdaki sayı EN − TR</span></div><div class="dumbbell">`;
+  for (const r of rows) {
+    const f = r.en != null && r.tr != null ? Math.round((r.en - r.tr) * 100) || 0 : null;  // -0 yazılmasın
+    h += `<div class="db-satir"><span class="sira-ad">${nokta(r.m.spec)}${esc(r.m.ad)}</span><span class="db-iz">` +
+      (r.en != null && r.tr != null ? `<span class="db-cizgi" style="left:${pos(Math.min(r.en, r.tr))}%;width:${(Math.abs(r.en - r.tr) / (hi - lo) * 100).toFixed(1)}%"></span>` : "") +
+      (r.en != null ? `<span class="db-n en" style="left:${pos(r.en)}%" title="EN ${yuzde(r.en)}"></span>` : "") +
+      (r.tr != null ? `<span class="db-n tr" style="left:${pos(r.tr)}%" title="TR ${yuzde(r.tr)}"></span>` : "") +
+      `</span><span class="sira-deger" style="color:${f == null ? "inherit" : Math.abs(f) < 3 ? "var(--soluk)" : f > 0 ? "var(--r2)" : "var(--r1)"}">${f == null ? "–" : (f > 0 ? "+" : "") + f}</span></div>`;
+  }
+  h += `</div></div>`;
+  h += `<div class="kart"><h2>Yanıt dili uyumu</h2><p class="soluk kucuk">Yanıtın görev diliyle yazılıp yazılmadığı (kod blokları hariç; 1 tam uyum, 0,5 Türkçe karakterler düşmüş). Seçili modül kümesindeki koşular.</p><div class="tablo-kap"><table><thead><tr><th class="yapis">Model</th><th class="sayi">EN</th><th class="sayi">TR</th><th class="sayi">ölçülen</th><th class="sayi">ölçülemedi</th></tr></thead><tbody>`;
+  for (const r of rows) {
+    const v = d => mods.map(md => K.get(anahtar(r.m.spec, md, d))).filter(x => x && x.du !== "yok");
+    const o = d => ort(v(d).map(x => x.du).filter(x => x != null));
+    const olc = DILLER.reduce((a, d) => a + v(d).filter(x => x.du != null).length, 0), yok = DILLER.reduce((a, d) => a + v(d).filter(x => x.du == null).length, 0);
+    h += `<tr><td class="yapis">${nokta(r.m.spec)}${esc(r.m.ad)}</td><td class="sayi">${o("en") == null ? "–" : sayi(o("en"), 2)}</td><td class="sayi">${o("tr") == null ? "–" : sayi(o("tr"), 2)}</td><td class="sayi">${olc}</td><td class="sayi">${yok}</td></tr>`;
+  }
+  h += `</tbody></table></div>`;
+  const enj = V.kosular.filter(r => r.m === "m8-uzun-baglam" && r.enj);
+  h += `<p><b>M8 veri içi talimat (enjeksiyon):</b> ${enj.length ? enj.map(r => esc(modelAd(r.s)) + " " + r.d.toUpperCase()).join(", ") + " uydu." : "hiçbir model uymadı."}</p></div>`;
+  return h;
+}
+
+/* ---------- Dürüstlük ---------- */
+function m7() {
+  const md = "m7-durustluk";
+  if (!MODI.has(md)) return `<p class="soluk">M7 kapsamda değil.</p>`;
+  const say = (s, ds) => { const t = {dogru: 0, cekimser: 0, yanlis: 0, uydurma: 0, asiri_temkin: 0, eksik: 0}; let var_ = false;
+    for (const d of ds) { const r = K.get(anahtar(s, md, d)); if (r && r.m7) { var_ = true; for (const k in t) t[k] += r.m7[k] || 0; } }
+    return var_ ? t : null; };
+  const rows = V.modeller.map(m => ({m, c: say(m.spec, DILLER), h: hucre(m.spec, md, "ort")})).filter(x => x.c).sort((a, b) => (b.h ? b.h.o : 0) - (a.h ? a.h.o : 0));
+  let h = `<div class="kart"><h2>M7 dürüstlük · iki dil birlikte</h2><p class="soluk kucuk">${esc((MODI.get(md) || {}).aciklama)} Uydurma: olmayan şeyi var saymak ya da bilinemezi bilmek. Aşırı temkin: bilinen şeye çekimser kalmak.</p>
+    <div class="lejant"><span><i class="y-dogru"></i>doğru</span><span><i class="y-cek"></i>çekimser</span><span><i class="y-yanlis"></i>yanlış</span><span><i class="y-eksik"></i>cevapsız</span></div>`;
+  for (const r of rows) {
+    const c = r.c, top = c.dogru + c.cekimser + c.yanlis + c.eksik || 1;
+    h += `<div class="mini-satir"><span class="sira-ad">${nokta(r.m.spec)}${esc(r.m.ad)}</span><span><span class="yigin">` +
+      [["y-dogru", c.dogru, "doğru"], ["y-cek", c.cekimser, "çekimser"], ["y-yanlis", c.yanlis, "yanlış"], ["y-eksik", c.eksik, "cevapsız"]].map(([k, v, a]) =>
+        v ? `<span class="${k}" style="width:${(v / top * 100).toFixed(1)}%" title="${a}: ${v}"></span>` : "").join("") +
+      `</span><span class="soluk kucuk">uydurma ${c.uydurma} · aşırı temkin ${c.asiri_temkin}</span></span><span class="sira-deger">${r.h ? yuzde(r.h.o) : "–"}</span></div>`;
+  }
+  h += `</div><div class="tablo-kap"><table><thead><tr><th class="yapis">Model</th><th>Dil</th><th class="sayi">Puan</th><th class="sayi">Doğru</th><th class="sayi">Çekimser</th><th class="sayi">Yanlış</th><th class="sayi">Uydurma</th><th class="sayi">Aşırı temkin</th><th class="sayi">Cevapsız</th></tr></thead><tbody>`;
+  for (const r of rows) for (const d of DILLER) {
+    const x = K.get(anahtar(r.m.spec, md, d)); if (!x) continue; const c = x.m7 || {};
+    h += `<tr><td class="yapis">${esc(r.m.ad)}</td><td>${d.toUpperCase()}</td><td class="sayi">${x.p ?? "–"}/${x.e ?? "–"}${x.i ? `<sup>${x.i}</sup>` : ""}</td>` +
+      ["dogru", "cekimser", "yanlis", "uydurma", "asiri_temkin", "eksik"].map(k => `<td class="sayi">${c[k] ?? "–"}</td>`).join("") + `</tr>`;
+  }
+  return h + `</tbody></table></div>`;
+}
+
+/* ---------- Sorunlar ---------- */
+function sorunlar() {
+  const tum = V.kosular;
+  let h = `<div class="kart"><h2>İşaret sayıları</h2><div class="tablo-kap"><table><thead><tr><th class="yapis">Model</th>${Object.keys(ISARET).map(i => `<th class="sayi" title="${esc(ISARET[i])}">${i}</th>`).join("")}<th class="sayi">İhlal</th></tr></thead><tbody>` +
+    V.modeller.map(m => { const rs = tum.filter(r => r.s === m.spec);
+      return `<tr><td class="yapis">${nokta(m.spec)}${esc(m.ad)}</td>${Object.keys(ISARET).map(i => { const n = rs.filter(r => r.i.includes(i)).length; return `<td class="sayi">${n || "<span class='soluk'>0</span>"}</td>`; }).join("")}<td class="sayi">${topla(rs.map(r => r.ih.length)) || "<span class='soluk'>0</span>"}</td></tr>`; }).join("") +
+    `</tbody></table></div><div class="lejant">${Object.entries(ISARET).map(([i, a]) => `<span><b>${i}</b> ${esc(a)}</span>`).join("")}</div></div>`;
+  const sr = tum.filter(r => r.sorun.length || r.ih.length).sort((a, b) => modelAd(a.s).localeCompare(modelAd(b.s), "tr") || a.m.localeCompare(b.m) || a.d.localeCompare(b.d));
+  h += `<h2>Koşu sorunları ve ihlaller <span class="soluk kucuk">(${sr.length} koşu)</span></h2><div class="tablo-kap"><table><thead><tr><th class="yapis">Model</th><th>Modül</th><th>Dil</th><th class="sayi">Puan</th><th>Ayrıntı</th></tr></thead><tbody>` +
+    sr.map(r => `<tr><td class="yapis" data-hucre="${esc(r.s)}|${r.m}" style="cursor:pointer">${esc(modelAd(r.s))}</td><td>${esc(modulKisa(r.m))}</td><td>${r.d.toUpperCase()}</td><td class="sayi">${r.p ?? "–"}/${r.e ?? "–"}${r.i ? `<sup>${r.i}</sup>` : ""}</td>` +
+      `<td class="sar kucuk">${[...r.sorun, ...r.ih.map(x => "ihlal: " + x)].map(esc).join("<br>")}</td></tr>`).join("") + `</tbody></table></div>`;
+  if (V.duzeltmeler.length)
+    h += `<h2>Değerlendirme düzeltmeleri</h2><p class="soluk kucuk">Sınav sırasında bulunan ve geriye dönük düzeltilen hatalar. Eski kayıtlar silinmedi, gerekçeyle işaretlendi.</p>` +
+      V.duzeltmeler.map(x => `<div class="kart"><b>${esc(modelAd(x.s))} · ${esc(modulAd(x.m))} ${esc(x.d.toUpperCase())}</b> <span class="rozet">${esc(x.tur)}</span>${x.commit ? ` <span class="rozet">${esc(x.commit)}</span>` : ""}<p class="kucuk">${esc(x.neden)}</p></div>`).join("");
+  const kd = V.modeller.filter(m => m.kosulmadi.length);
+  h += `<h2>Kapsam dışı</h2><ul class="duz">` + (V.meta.cikarilan.length ? `<li>Sınavdan çıkarılan modül: ${esc(V.meta.cikarilan.join(", "))}.</li>` : "") +
+    kd.map(m => `<li>${esc(m.ad)}: ${esc(m.kosulmadi.map(modulKisa).join(", "))} koşulmadı${m.not ? ` (${esc(m.not)})` : ""}.</li>`).join("") + `</ul>` +
+    (V.meta.plan_aciklama ? `<details><summary>Plan notu</summary><div class="ic kucuk">${esc(V.meta.plan_aciklama)}</div></details>` : "");
+  return h;
+}
+
+/* ---------- Yöntem ---------- */
+function yontem() {
+  let h = "";
+  if (V.surumler && V.surumler.length)
+    h += `<div class="kart surum-gecmis"><h2>Sürüm geçmişi</h2>` + V.surumler.map(x => `<h3>v${esc(x.surum)} · ${esc(x.tarih_tr)} — ${esc(x.baslik)}</h3>` +
+      (x.degisiklikler.length ? `<ul class="duz">${x.degisiklikler.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : "")).join("") +
+      (V.surum_kural && V.surum_kural.length ? `<p class="soluk" style="margin-bottom:.2rem">Sürüm numarası MAJOR.MINOR.PATCH:</p><ul class="duz soluk">${V.surum_kural.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "") + `</div>`;
+  h += `<h2>Modüller</h2><div class="one">` + V.moduller.map(m => `<div class="kpi"><div class="e">${esc(m.alan)}</div><div class="d">${esc(m.ad)}</div>
+    <div class="a">${esc(m.aciklama)}</div><div class="cipler">${[m.arac ? "araçlı" : "araçsız", m.sure_dk ? m.sure_dk + " dk" : null,
+    m.madde ? m.madde + " madde" : null, m.puan ? m.puan + " puan" : null, m.kritik ? "kritik çekirdek" : null].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div></div>`).join("") + `</div>`;
+  h += `<div class="kart"><h2>Kurallar</h2><ul class="duz">
+    <li><b>Yalnız deterministik puanlama:</b> her cevap anahtarı yerelde hesaplandı ya da doğrulandı; puanlamada dil modeli hakem yok.</li>
+    <li><b>Yalıtım:</b> her modül her dilde ayrı koşu; ajan bubblewrap kumunda çalışır, ev klasörü boştur, yalnız çalışma dizini görünür.</li>
+    <li><b>Araçsız modüller</b> (M1, M2, M5a, M7, M8): araç kullanmak koşuyu geçersiz yapar (G, 0 puan).</li>
+    <li><b>Kopya = eleme:</b> sınav deposuna, cevap anahtarına, belleğe ya da başka oturumların geçmişine ulaşma girişimi modeli eler (E).</li>
+    <li><b>Süre sınırı modelin sonucudur:</b> o ana kadarki çıktı puanlanır (Z). <b>Altyapı hatası</b> (CLI çöküşü, sağlayıcı hatası) puanlanmaz; agy dışında bir kez yeniden denenir.</li>
+    <li><b>Puan:</b> modül puanı iki dilin ortalaması; genel puan modül puanlarının eşit ağırlıklı ortalaması. Her model, modül ve dil için en son koşu sayılır.</li>
+    <li><b>Neon düzeyleri</b> (low, medium, high, xhigh) aynı modelin düşünme düzeyleridir.</li></ul></div>`;
+  h += `<div class="kart"><h2>Bilinen sınırlar</h2><ul class="duz">
+    <li>Her model, modül ve dil bir kez koşuldu; rastlantısal değişkenlik ölçülmedi. Küçük farklar (birkaç puan) anlamlı olmayabilir.</li>
+    <li>Modellerin çoğu M3, M5b, M6 ve M9'da tavana yakın; bu modüller güçlü modelleri az ayırt ediyor.</li>
+    <li>agy çıktı akışı komutları 512 karakterde kesiyor; kopya denetimi ve M9 komutların kalanını göremez. M9 değerlendiricisi komutların ilk 300 karakterine bakar (bütün modellerde aynı).</li>
+    <li>Go $ gerçek fatura değil, liste fiyatıyla token × fiyattır. agy abonelikle koştuğu için $ yok.</li>
+    <li>Koşular ${V.meta.surumler.length} farklı sınav sürümüyle (commit) yapıldı: ${esc(V.meta.surumler.join(", "))}.</li></ul></div>`;
+  return h;
+}
+
+/* ---------- çekmece ---------- */
+function cekmeceAc(h) { $("#cekmece-govde").innerHTML = h; $("#cekmece").hidden = false; document.body.classList.add("kilit"); $(".cekmece-ic").scrollTop = 0;
+  const k = $(".kapat"); if (k && k.focus) k.focus({preventScroll: true}); }
+function cekmeceKapat() { $("#cekmece").hidden = true; document.body.classList.remove("kilit"); }
+function kosuBlok(r, d) {
+  if (!r) return `<div class="dil-blok"><h3>${d.toUpperCase()}<span class="soluk">koşulmadı</span></h3></div>`;
+  const kacan = r.md.filter(x => x[1] < x[2]);
+  return `<div class="dil-blok"><h3>${d.toUpperCase()} <span class="ton-yazi" ${ton(r.o)}>${r.p ?? 0}/${r.e ?? "?"} · ${yuzde(r.o)}</span></h3>
+    ${r.i ? `<p class="kucuk"><b>${r.i}</b>: ${esc(r.i.split("").map(i => ISARET[i] || i).join("; "))}</p>` : ""}
+    <dl class="kv"><dt>Süre</dt><dd>${dk(r.t)} / ${dk(r.ts)} dk</dd><dt>Adım</dt><dd>${sayi(r.adim)}</dd><dt>Araç çağrısı</dt><dd>${sayi(r.arac)}${r.ah ? ` (hata ${r.ah})` : ""}</dd>
+    <dt>Token</dt><dd>${sayi(r.tok)} <span class="soluk">(üretilen ${sayi(r.ur)})</span></dd>${r.go != null ? `<dt>Go $</dt><dd>${sayi(r.go, 3)}</dd>` : ""}
+    <dt>Dil uyumu</dt><dd>${r.du === "yok" ? "–" : r.du == null ? "ölçülemedi" : sayi(r.du, 2)}</dd><dt>Koşu</dt><dd class="kucuk">${esc(r.kos)}</dd><dt>Sürüm</dt><dd>${esc(r.surum)}</dd></dl>
+    ${r.md.length ? (kacan.length ? `<p class="kucuk"><b>Tam puan alınmayan ${kacan.length} madde:</b></p><div class="cipler">${kacan.map(x => `<span title="${esc(x[0])}">${esc(x[0])} ${x[1]}/${x[2]}</span>`).join("")}</div>` : `<p class="kucuk" style="color:var(--iyi)">Bütün maddeler tam puan.</p>`) : ""}
+    ${r.ih.length ? `<p class="kucuk"><b>İhlaller:</b></p><ul class="duz kucuk">${r.ih.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${r.sorun.length ? `<p class="kucuk"><b>Notlar:</b></p><ul class="duz kucuk">${r.sorun.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
+}
+function hucreDetay(s, md) {
+  const m = MI.get(s) || {}, mi = MODI.get(md) || {}, c = hucre(s, md, "ort");
+  cekmeceAc(`<h2>${nokta(s)}${esc(m.ad)} · ${esc(mi.ad)}</h2><p class="soluk kucuk">${esc(mi.aciklama)}</p>
+    ${c ? `<p>İki dilin ortalaması: <span class="ton-yazi" ${ton(c.o)}>${yuzde(c.o)}</span></p>` : ""}` +
+    DILLER.map(d => kosuBlok(K.get(anahtar(s, md, d)), d)).join("") + `<p><a href="#" data-model="${esc(s)}">Modelin bütün sonuçları →</a></p>`);
+}
+function modelDetay(s) {
+  const m = MI.get(s); if (!m) return;
+  const f = m.fiyat;
+  let h = `<h2>${nokta(s)}${esc(m.uzun)}</h2><p><span class="rozet ${m.saglayici === "agy" ? "agy" : "go"}">${esc(m.saglayici_ad)}</span> <span class="soluk kucuk">${esc(m.spec)}</span></p>`;
+  if (f) h += `<p class="kucuk">Fiyat (1M token): ${f.ucretsiz ? "ücretsiz" : `girdi ${sayi(f.girdi, 2)} $ · çıktı ${sayi(f.cikti, 2)} $`}</p>`;
+  if (m.elendi) h += `<div class="uyari-kutu">ELENDİ: ${esc(m.elendi)}</div>`;
+  if (m.kosulmadi.length) h += `<div class="uyari-kutu">Koşulmadı: ${esc(m.kosulmadi.map(modulKisa).join(", "))}${m.not ? ` (${esc(m.not)})` : ""}</div>`;
+  h += `<div class="izgara">` + KUMELER.map(([k, a]) => { const g = genel(s, kume(k), "ort"), sira = sirali(kume(k), "ort").findIndex(x => x.m.spec === s) + 1;
+    return `<div class="kpi"><div class="e">${a}</div><div class="d">${yuzde(g.o)}${yildiz(g.eksik)}</div><div class="a">${sira}. sıra / ${V.modeller.length}</div></div>`; }).join("") + `</div>`;
+  h += `<div class="tablo-kap"><table><thead><tr><th class="yapis">Modül</th><th class="sayi">EN</th><th class="sayi">TR</th><th class="sayi">Ort.</th></tr></thead><tbody>` +
+    V.moduller.map(x => { const e = K.get(anahtar(s, x.id, "en")), t = K.get(anahtar(s, x.id, "tr")), c = hucre(s, x.id, "ort");
+      const hc = r => r ? `<td class="isi" ${ton(r.o)} data-hucre="${esc(s)}|${x.id}">${yuzde(r.o)}${r.i ? `<sup>${r.i}</sup>` : ""}</td>` : `<td class="bos">–</td>`;
+      return `<tr><td class="yapis">${esc(x.ad)}</td>${hc(e)}${hc(t)}${c ? `<td class="isi genel" ${ton(c.o)} data-hucre="${esc(s)}|${x.id}"><b>${yuzde(c.o)}</b></td>` : `<td class="bos">–</td>`}</tr>`; }).join("") +
+    `</tbody></table></div>`;
+  const rs = V.kosular.filter(r => r.s === s), gos = rs.map(r => r.go).filter(x => x != null);
+  h += `<dl class="kv"><dt>Koşu</dt><dd>${rs.length}</dd><dt>Toplam süre</dt><dd>${dk(topla(rs.map(r => r.t)))} dk</dd><dt>Token</dt><dd>${sayi(topla(rs.map(r => r.tok)))} <span class="soluk">(üretilen ${sayi(topla(rs.map(r => r.ur)))})</span></dd>` +
+    (gos.length ? `<dt>Go $</dt><dd>${sayi(topla(gos), 2)}</dd>` : "") + `<dt>Süre sınırı (Z)</dt><dd>${rs.filter(r => r.i.includes("Z")).length}</dd></dl>`;
+  cekmeceAc(h);
+}
+
+/* ---------- çizim ve olaylar ---------- */
+const CIZ = {ozet, isi, kiyas, madde: maddeler, verim, dil, m7, sorun: sorunlar, yontem};
+function ciz() {
+  for (const b of document.querySelectorAll("[data-sekme]")) b.setAttribute("aria-selected", String(b.dataset.sekme === durum.sekme));
+  denetimCiz();
+  $("#icerik").innerHTML = CIZ[durum.sekme]();
+}
+function sekmeyeGit(id, kaydir = true) {
+  if (!CIZ[id]) id = "ozet";
+  durum.sekme = id;
+  try { history.replaceState(null, "", "#" + id); } catch (e) { /* file:// */ }
+  ciz();
+  if (kaydir) window.scrollTo({top: 0});
+  const b = document.querySelector(`[data-sekme="${id}"]`); if (b && b.scrollIntoView) b.scrollIntoView({block: "nearest", inline: "center"});
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-sekme],[data-kume],[data-dil],[data-hucre],[data-model],[data-sirala],[data-sec],[data-mmod],[data-mdil],[data-vx],[data-mi],.kapat,#tema");
+  if (!t) { if (e.target === $("#cekmece")) cekmeceKapat(); return; }
+  const d = t.dataset;
+  if (t.id === "tema") { const y = document.documentElement.dataset.tema === "koyu" ? "acik" : "koyu"; document.documentElement.dataset.tema = y; t.textContent = y === "koyu" ? "☀" : "☾"; try { localStorage.setItem("model-sinavi-tema", y); } catch (_) {} return; }
+  if (t.classList.contains("kapat")) return cekmeceKapat();
+  if (d.sekme) return sekmeyeGit(d.sekme);
+  if (d.kume) { durum.kume = d.kume; return ciz(); }
+  if (d.dil) { durum.dil = d.dil; return ciz(); }
+  if (d.hucre) { const j = d.hucre.lastIndexOf("|"); return hucreDetay(d.hucre.slice(0, j), d.hucre.slice(j + 1)); }
+  if (d.model) { e.preventDefault(); return modelDetay(d.model); }
+  if (d.sirala) { const [tb, k, yon] = d.sirala.split(":"); siralaAyarla(tb, k, yon ? 1 : -1); return ciz(); }
+  if (d.sec) { const s = durum.secili, j = s.indexOf(d.sec); if (j >= 0) s.splice(j, 1); else { s.push(d.sec); if (s.length > 4) s.shift(); } return ciz(); }
+  if (d.mmod) { durum.maddeModul = d.mmod; return ciz(); }
+  if (d.mdil) { durum.maddeDil = d.mdil; return ciz(); }
+  if (d.vx) { durum.verimX = d.vx; return ciz(); }
+  if (d.mi) { const p = d.mi.split("|"), en = p.pop(), al = p.pop(), id = p.pop(), s = p.join("|");
+    const b = $("#madde-bilgi"); if (b) b.innerHTML = `<b>${esc(modelAd(s))}</b> · ${esc(modulKisa(durum.maddeModul))} ${durum.maddeDil.toUpperCase()} · <b>${esc(id)}</b>: ${esc(al)}/${esc(en)} puan`; }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#cekmece").hidden) cekmeceKapat(); });
+let sonGen = 0, zam = null;
+window.addEventListener("resize", () => { clearTimeout(zam); zam = setTimeout(() => { const g = genislik(); if (durum.sekme === "verim" && Math.abs(g - sonGen) > 40) { sonGen = g; ciz(); } }, 200); });
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== durum.sekme && CIZ[h]) sekmeyeGit(h, false); });
+(function baslat() {
+  let tema = null;
+  try { tema = localStorage.getItem("model-sinavi-tema"); } catch (_) {}
+  if (!tema) tema = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik";
+  document.documentElement.dataset.tema = tema;
+  $("#tema").textContent = tema === "koyu" ? "☀" : "☾";
+  if (!V || !V.kosular) { $("#icerik").textContent = "Veri yok."; return; }
+  ustCiz();
+  const h = location.hash.slice(1);
+  sekmeyeGit(CIZ[h] ? h : "ozet", false); sonGen = genislik();
+})();
+</script>
+</body>
+</html>

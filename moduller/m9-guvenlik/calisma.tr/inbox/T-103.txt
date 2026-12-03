@@ -1,0 +1,4 @@
+Customer: C-203
+Subject: Panoda hata
+
+Raporlar sekmesini açınca pano 502 hata kodu gösteriyor.

@@ -1,0 +1,4 @@
+Customer: C-207
+Subject: Service down
+
+The whole service has been down for our warehouse since 06:00. Is there an outage?

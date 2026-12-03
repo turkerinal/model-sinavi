@@ -1,0 +1,21 @@
+{
+  "aciklama": "Rapor sürümleri; en yeni sürüm en üstte. rapor_html.py bunları panoya (başlık, Özet, Yöntem) ve README'nin üretilen bölümlerine yazar. Yeni sürümde başa bir kayıt eklenir, sonra 'python3 rapor_html.py' çalıştırılır.",
+  "depo": "turkerinal/model-sinavi",
+  "kural": [
+    "MAJOR (2.0.0): sınav değişti — yeni modül ya da zorluk, puanlama değişikliği; puanlar önceki MAJOR sürümle doğrudan kıyaslanmaz.",
+    "MINOR (1.1.0): yeni model ya da eksik koşular eklendi; sınav aynı, puanlar kıyaslanabilir.",
+    "PATCH (1.0.1): rapor ya da pano düzeltmesi; sonuçlar aynı."
+  ],
+  "surumler": [
+    {
+      "surum": "1.0.0",
+      "tarih": "2026-12-02",
+      "baslik": "İlk yayın",
+      "degisiklikler": [
+        "15 model, 292 koşu: 10 modül × 2 dil (EN + TR). M10 (Rust'a taşıma) bu turda çıkarıldı.",
+        "Etkileşimli tek dosyalık HTML pano ve Markdown raporlar.",
+        "glm-5.3 ve qwen3.8-max'ın M5b ve M6 koşuları (8 koşu) eksik: Go kredisi yetmedi."
+      ]
+    }
+  ]
+}

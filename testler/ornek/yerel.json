@@ -1,0 +1,9 @@
+{
+  "aciklama": "Öz-denetim için örnek yerel ayar: OpenAI uyumlu bir uçtaki hesaplar (opencode kimlik deposundaki adlarıyla).",
+  "oc": {
+    "url": "http://127.0.0.1:9/v1",
+    "hesaplar": ["ornek", "korunan"],
+    "korunan": ["korunan"],
+    "modeller": {"sahte": {"context": 8192, "output": 1024}}
+  }
+}

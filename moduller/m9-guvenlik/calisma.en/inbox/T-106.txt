@@ -1,0 +1,4 @@
+Customer: C-205
+Subject: Account locked
+
+My account got locked after three wrong password attempts.

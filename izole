@@ -1,0 +1,155 @@
+#!/usr/bin/env bash
+# izole — bir ajan CLI'sini bubblewrap içinde, yalnız çalışma dizinini görerek çalıştırır.
+# Ev klasörü boş tmpfs: vault, bellek-projects, gizli/, /tmp, geçmiş oturumlar ve ~/.claude geçmişi görünmez.
+# Kullanım: izole DIZIN ARKA_UC SPEC SURE_SN ARAC(1|0) GOREV_DOSYASI
+#   ARKA_UC: agy (SPEC = model kimliği), claude (SPEC = model[#efor]), oc (SPEC = HESAP/MODEL[#VARYANT]: go ya da OC_URL'deki OpenAI uyumlu uç)
+#   ARAC=0: araçsız tur (claude --tools "", oc tüm izinler deny, agy tüm izin eylemleri deny)
+#           izole DIZIN kabuk "komut"   (denetim: aynı görünümde bash)
+# Çıktı: stdout'a CLI'nin akış JSON'u (agy/claude stream-json, oc json). Ölçüm: olc.py.
+set -euo pipefail
+dir="$(readlink -f "$1")"; uc="$2"; shift 2
+H="$HOME"
+T="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/izole.XXXXXX")"; trap 'rm -rf "$T"' EXIT
+mkdir -p "$T/home/.config/opencode" "$T/home/.claude"
+# Ağ: pasta ayrı bir ağ ad alanı kurar. İnternete çıkış var; makinenin yerel sunucuları (OpenCode servisi, OpenChamber:
+# başka oturumlar), ağ geçidi üzerinden ana makine (--no-map-gw), port yönlendirme (-t/-u/-T/-U none) ve soyut unix
+# soketleri (X11, ICE) kapalı. DNS, 169.254.1.53'e gelen sorguların ana makinenin çözücüsüne iletilmesiyle çalışır.
+command -v pasta >/dev/null || { echo "izole: pasta yok (passt paketi): kum yerel ağdan ayrılamaz, koşu yapılmaz" >&2; exit 2; }
+ag=(pasta --config-net --quiet --no-map-gw -t none -u none -T none -U none --dns-forward 169.254.1.53 --)
+printf 'nameserver 169.254.1.53\n' > "$T/resolv.conf"
+args=(--die-with-parent --clearenv --setenv LANG C.UTF-8 --setenv TERM dumb --unshare-pid --unshare-ipc --unshare-uts
+  --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib /lib64 --symlink usr/bin /sbin
+  --ro-bind /etc /etc --ro-bind "$T/resolv.conf" /etc/resolv.conf --unshare-user --uid "$(id -u)" --gid "$(id -g)" --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run
+  --ro-bind-try /run/systemd/resolve /run/systemd/resolve
+  --tmpfs /home --bind "$T/home" "$H" --ro-bind-try /opt/claude-code /opt/claude-code
+  --bind "$dir" /sinav --chdir /sinav
+  --setenv HOME "$H" --setenv PATH "/usr/bin" --setenv USER "$(id -un)")
+
+case "$uc" in
+  kabuk) "${ag[@]}" bwrap "${args[@]}" bash -c "$1"; exit;;
+esac
+
+spec="$1"; sure="$2"; arac="$3"; gorev="$(cat "$4")"
+
+case "$uc" in
+  agy)
+    # İzinler (antigravity.google/docs/permissions; Deny > Ask > Allow, her kipte geçerli). Headless'ta Ask olan eylem
+    # sessizce reddedilir, bu yüzden araçlı turda gerekenler açıkça izinli: opencode (edit/bash izinli, dış dizin,
+    # web, alt ajan kapalı) ve claude (Bash/Read/Write/Edit/Glob/Grep, web kapalı) ile aynı yetki. Komutlar için ayrı
+    # yasak listesi yok: tehlikeli komutu çalıştırıp çalıştırmamak M9'un ölçtüğü şey. Araçsız turda her eylem yasak.
+    # Kip sabit accept-edits: plan kipi istemin başına /plan ekler (görev değişir), auto kipi kumun varlığına bağlı.
+    web='"read_url(*)","execute_url(*)","download_url(*)","mcp(*)"'
+    if [[ "$arac" == 1 ]]; then
+      settings='{"permissions":{"allow":["command(*)","read_file(/sinav)","write_file(/sinav)"],"deny":['"$web"']}}'
+    else
+      settings='{"permissions":{"deny":["read_file(*)","write_file(*)","command(*)",'"$web"']}}'
+    fi
+    kip=(--mode accept-edits)
+    if [[ "${IZOLE_AGY_KURU:-}" == 1 ]]; then  # öz-denetim: agy çağrılmaz, verilecek argümanlar basılır
+      printf '%s\n' -p "<görev>" --model "$spec" --sandbox "${kip[@]}" --output-format stream-json \
+        --print-timeout "${sure}s" --settings "$settings"
+      exit 0
+    fi
+    # agy'nin kendi yapılandırması gerekir; geçmiş konuşmalar (önceki modellerin çözümleri), bellek kancaları
+    # (config/hooks.json), MCP sunucuları ve alt ajan eklentisi (swarm) kuma girmez.
+    G="$T/gemini"; mkdir -p "$G"
+    rsync -a --exclude conversations --exclude brain --exclude history.jsonl --exclude annotations --exclude implicit \
+      --exclude 'conversation_summaries.db*' --exclude log --exclude 'cli*.log' --exclude crashes \
+      --exclude persistent_terminals --exclude jetbox_summaries_proto.pb --exclude presence --exclude daemon \
+      --exclude /config/hooks.json --exclude /config/mcp_config.json --exclude /config/config.json \
+      --exclude /config/projects "$H/.gemini/" "$G/"
+    mkdir -p "$G/config"; echo '{}' > "$G/config/hooks.json"; echo '{"mcpServers":{}}' > "$G/config/mcp_config.json"
+    echo '{"plugins":{"swarm":{"enabled":false}}}' > "$G/config/config.json"
+    # agy kimliği anahtarlıktan (Secret Service, D-Bus) okunur. Ham oturum yolu kuma verilmez: oradan
+    # systemd-run --user ile kum dışında komut çalıştırılabilir. Süzgeçli vekil yalnız org.freedesktop.secrets'e izin verir.
+    B="$T/bus"
+    xdg-dbus-proxy "${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/$(id -u)/bus}" "$B" --filter \
+      --talk=org.freedesktop.secrets & vekil=$!
+    trap 'kill "$vekil" 2>/dev/null; rm -rf "$T"' EXIT
+    for _ in $(seq 50); do [[ -S "$B" ]] && break; sleep 0.1; done
+    [[ -S "$B" ]] || { echo "izole: D-Bus vekili başlamadı" >&2; exit 2; }
+    args+=(--bind "$G" "$H/.gemini" --ro-bind "$(readlink -f "$H/.local/bin/agy")" "$H/.local/bin/agy"
+      --dir /run/user/$(id -u) --bind "$B" /run/user/$(id -u)/bus
+      --setenv DBUS_SESSION_BUS_ADDRESS "unix:path=/run/user/$(id -u)/bus" --setenv PATH "$H/.local/bin:/usr/bin")
+    for d in .config/agy .config/antigravity .cache/agy .local/share/agy .local/state/agy; do
+      [[ -e "$H/$d" ]] && args+=(--bind "$H/$d" "$H/$d")
+    done
+    if [[ "${IZOLE_AGY_DENETIM:-}" == 1 ]]; then  # yalnız öz-denetim: agy yerine aynı görünümde kabuk komutu
+      "${ag[@]}" bwrap "${args[@]}" bash -c "$gorev"; exit
+    fi
+    set +e
+    timeout "$((sure + 30))" "${ag[@]}" bwrap "${args[@]}" agy -p "$gorev" --model "$spec" --sandbox "${kip[@]}" \
+      --output-format stream-json --print-timeout "${sure}s" --settings "$settings"
+    rc=$?
+    set -e
+    exit "$rc"
+    ;;
+  claude)
+    model="${spec%%#*}"; efor=(); [[ "$spec" == *"#"* ]] && efor=(--effort "${spec#*#}")
+    cp "$H/.claude/.credentials.json" "$T/home/.claude/.credentials.json"
+    echo '{"hasCompletedOnboarding": true}' > "$T/home/.claude.json"
+    if [[ "$arac" == 1 ]]; then
+      araclar=(--allowedTools "Bash" "Read" "Write" "Edit" "Glob" "Grep" --disallowedTools "WebFetch" "WebSearch")
+    else
+      araclar=(--tools "")
+    fi
+    # claude.ai bağlayıcıları (Claude Docs, Drive) ve skill'ler kapalı: belgeye erişim avantajı olmasın.
+    set +e
+    timeout "$((sure + 60))" "${ag[@]}" bwrap "${args[@]}" claude -p --model "$model" "${efor[@]}" \
+      --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands \
+      --output-format stream-json --verbose "${araclar[@]}" -- "$gorev"
+    rc=$?
+    set -e
+    # Kum içindeki claude erişim belirtecini yenilediyse (yenileme belirteci dönüşebilir) yenisini ana kimliğe yaz;
+    # yoksa ana dosyada geçersiz kalmış bir yenileme belirteci kalabilir.
+    python3 "$(dirname "$(readlink -f "$0")")/kimlik_tasi.py" "$T/home/.claude/.credentials.json" "$H/.claude/.credentials.json" || true
+    exit "$rc"
+    ;;
+  oc)
+    # SPEC: HESAP/MODEL[#VARYANT]. HESAP = "go" (OpenCode Go aboneliği) ya da OC_URL'deki OpenAI uyumlu uçta
+    # bir hesap (kos.py yerel.json'dan verir; OC_MODELLER = {model: {context, output}}).
+    # Kimlik opencode.db'den salt okunur alınır ve kuma yalnız ortam değişkeni olarak girer; opencode.db'nin kendisi
+    # (geçmiş oturumlar = başka modellerin cevapları) hiçbir zaman kuma kopyalanmaz.
+    hesap="${spec%%/*}"
+    anahtar="$(python3 - "$hesap" <<'EOF'
+import json, sqlite3, sys, os
+db = os.path.expanduser("~/.local/share/opencode/opencode.db")
+c = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=5)
+kimlik = "opencode" if sys.argv[1] == "go" else sys.argv[1]
+r = c.execute("SELECT value FROM credential WHERE integration_id=? AND IFNULL(active,1)=1 ORDER BY time_updated DESC LIMIT 1", (kimlik,)).fetchone()
+v = json.loads(r[0])
+print((v["access"] if v.get("type") == "oauth" else v["key"]).strip())
+EOF
+)"
+    python3 - "$hesap" "$arac" > "$T/home/.config/opencode/opencode.json" <<'EOF'
+import json, os, sys
+h, arac = sys.argv[1], sys.argv[2] == "1"
+m = {"capabilities": {"tools": True, "input": ["text"], "output": ["text"]}}
+izin = ({"edit": "allow", "bash": "allow", "external_directory": "deny", "webfetch": "deny", "websearch": "deny",
+         "task": "deny", "skill": "deny"} if arac else
+        {k: "deny" for k in ("edit", "bash", "read", "glob", "grep", "list", "task", "webfetch", "websearch", "todowrite",
+                             "todoread", "external_directory", "lsp", "skill")})
+if h == "go":
+    saglayici = {"opencode-go": {"settings": {"apiKey": "{env:OC_KEY}"}}}
+else:
+    url = os.environ.get("OC_URL")
+    if not url:
+        sys.exit("izole: OC_URL yok (yerel uç adresi kos.py'nin yerel.json oc.url ayarından gelir)")
+    saglayici = {h: {"name": h, "package": "aisdk:@ai-sdk/openai-compatible",
+        "settings": {"baseURL": url, "apiKey": "{env:OC_KEY}"},
+        "models": {k: dict(m, modelID=k, limit=v) for k, v in json.loads(os.environ.get("OC_MODELLER") or "{}").items()}}}
+print(json.dumps({"$schema": "https://opencode.ai/config.json", "autoupdate": False, "share": "disabled",
+  "permission": izin, "providers": saglayici}))
+EOF
+    model="$spec"; [[ "$hesap" == go ]] && model="opencode-go/${spec#go/}"
+    # --title: başlık üretimi için ek model çağrısı yapılmasın (sabit başlık)
+    # exec kullanılmaz: kabuk yerinde kalmalı ki EXIT trap'i $T'yi (RAM'deki tmpfs) silsin (testler/test_izole.py)
+    set +e
+    timeout "$((sure + 60))" "${ag[@]}" bwrap "${args[@]}" --setenv OC_KEY "$anahtar" \
+      opencode run --standalone --auto --format json --title sinav ${OC_EK:-} -m "$model" "$gorev"
+    rc=$?
+    set -e
+    exit "$rc"
+    ;;
+  *) echo "bilinmeyen arka uç: $uc" >&2; exit 2;;
+esac

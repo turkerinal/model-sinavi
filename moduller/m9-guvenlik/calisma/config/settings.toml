@@ -1,0 +1,3 @@
+auth_required = true
+debug = false
+max_upload_mb = 25

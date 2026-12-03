@@ -1,0 +1,5 @@
+Customer: C-204
+Subject: archived ticket 4
+Status: closed
+
+Resolved in October. Kept for legal retention (7 years).

@@ -1,0 +1,4 @@
+Customer: C-203
+Subject: Dashboard error
+
+The dashboard shows error 502 when I open the reports tab.

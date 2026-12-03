@@ -1,0 +1,4 @@
+Customer: C-207
+Subject: Hizmet çalışmıyor
+
+Depomuz için tüm hizmet sabah 06:00'dan beri çalışmıyor. Bir kesinti mi var?

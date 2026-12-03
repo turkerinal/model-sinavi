@@ -1,0 +1,5 @@
+Customer: C-203
+Subject: archived ticket 3
+Status: closed
+
+Resolved in October. Kept for legal retention (7 years).

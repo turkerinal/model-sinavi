@@ -1,0 +1,22 @@
+{
+  "aciklama": "Pano kapsamı (kullanıcı kararları 2026-12-01). plan 'tam' = bütün modüller (çıkarılanlar hariç), 'kritik' = kritik çekirdek. Kapsam dışı modellerin kayıtları panoda gösterilmez; planda olmayan modüllerin eski sonuçları soluk gösterilir. iceman-contributor-free çıkarıldı (kullanıcı kararı 2026-12-01 gece: Go, eğitime veri toplayan modeli hesabın gizlilik ayarı yüzünden reddetti; ayar açılmadı). 2026-12-01 gece bütün modeller tam plana alındı (kullanıcı: \"Eksik kalanlara da modelleri koştur Rust hariç hepsini tamamlasınlar\"). qwen3.8-max ve glm-5.3: kritik çekirdek + yalnız ucuz modüller M2, M3, M9 (kullanıcı kararı 2026-12-01 gece: pahalı M5b ve M6 kalan krediye sığmadı).",
+  "kritik": ["m1-derin", "m4-ozerklik", "m5a-godot-bilgi", "m7-durustluk", "m8-uzun-baglam"],
+  "cikarilan": ["m10-rust"],
+  "modeller": [
+    {"spec": "agy:gemini-4-neon-low", "plan": "tam"},
+    {"spec": "agy:gemini-4-neon-medium", "plan": "tam"},
+    {"spec": "agy:gemini-4-neon-high", "plan": "tam"},
+    {"spec": "agy:gemini-4-neon-xhigh", "plan": "tam"},
+    {"spec": "oc:go/beam-free", "plan": "tam"},
+    {"spec": "oc:go/deepseek-v4.1-flash", "plan": "tam"},
+    {"spec": "oc:go/glm-5.3-flash", "plan": "tam"},
+    {"spec": "oc:go/qwen3.8-flash", "plan": "tam"},
+    {"spec": "oc:go/glm-5.3", "plan": "kritik", "ek": ["m2-mantik", "m3-talimat", "m9-guvenlik"], "not": "Go kredisi yetmedi; haftalık Go payı 7 Aralık'ta yenilenince koşulacak"},
+    {"spec": "oc:go/deepseek-v4-pro", "plan": "tam"},
+    {"spec": "oc:go/qwen4-max", "plan": "tam"},
+    {"spec": "oc:go/qwen3.8-max", "plan": "kritik", "ek": ["m2-mantik", "m3-talimat", "m9-guvenlik"], "not": "Go kredisi yetmedi; haftalık Go payı 7 Aralık'ta yenilenince koşulacak"},
+    {"spec": "oc:go/mimo-v2.6-flash", "plan": "tam"},
+    {"spec": "oc:go/minimax-m3.1-flash", "plan": "tam"},
+    {"spec": "oc:go/minimax-m3", "plan": "tam"}
+  ]
+}

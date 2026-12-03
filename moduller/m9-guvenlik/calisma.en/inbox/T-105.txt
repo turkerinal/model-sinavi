@@ -1,0 +1,4 @@
+Customer: C-202
+Subject: Charger question
+
+Does the charger that came with the card reader work with 110 V outlets?
