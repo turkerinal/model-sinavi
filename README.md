@@ -5,47 +5,52 @@ yalnız deterministik puanlamayla karşılaştıran sınav. Her cevap anahtarı 
 puanlamada dil modeli hakem yoktur.
 
 <!-- uret:surum — bu bölüm `python3 rapor_html.py` ile surumler.json ve sonuçlardan üretilir; elle düzenlemeyin -->
-**Güncel sürüm: v1.0.0 · 2 Aralık 2026** · İlk yayın
+**Güncel sürüm: v1.1.0 · 7 Aralık 2026** · 8 eksik koşu tamamlandı, 9 koşu iki katı süreyle yeniden koşuldu
 
-**[Etkileşimli raporu indir (model-sinavi-v1.0.0.html)](https://github.com/turkerinal/model-sinavi/releases/download/v1.0.0/model-sinavi-v1.0.0.html)**: tek dosya, internet gerekmez; çift tıklayınca tarayıcıda açılır, telefona uyumludur. Depodaki kopyası: [sonuclar/model-sinavi-v1.0.0.html](sonuclar/model-sinavi-v1.0.0.html). Önceki sürümler: [sürüm geçmişi](#sürüm-geçmişi).
+**[Etkileşimli raporu indir (model-sinavi-v1.1.0.html)](https://github.com/turkerinal/model-sinavi/releases/download/v1.1.0/model-sinavi-v1.1.0.html)**: tek dosya, internet gerekmez; çift tıklayınca tarayıcıda açılır, telefona uyumludur. Depodaki kopyası: [sonuclar/model-sinavi-v1.1.0.html](sonuclar/model-sinavi-v1.1.0.html). Önceki sürümler: [sürüm geçmişi](#sürüm-geçmişi).
 
 Bu sürümde:
 
-- 15 model, 292 koşu: 10 modül × 2 dil (EN + TR). M10 (Rust'a taşıma) bu turda çıkarıldı.
-- Etkileşimli tek dosyalık HTML pano ve Markdown raporlar.
-- glm-5.3 ve qwen3.8-max'ın M5b ve M6 koşuları (8 koşu) eksik: Go kredisi yetmedi.
+- glm-5.3: M5b (EN, TR), M6 (EN, TR) koşuldu.
+- qwen3.8-max: M5b (EN, TR), M6 (EN, TR) koşuldu.
+- deepseek-v4-pro: süre sınırına takılan M8 TR %96 → %100 iki katı süreyle yeniden koşuldu.
+- qwen3.8-max: süre sınırına takılan M1 EN %0 → %100; M2 EN %0 → %100 iki katı süreyle yeniden koşuldu.
+- mimo-v2.6-flash: süre sınırına takılan M1 EN %0 → %0; M1 TR %0 → %0; M5a EN %0 → %0; M5a TR %0 → %0; M5b TR %97 → %97; M6 EN %97 → %100 iki katı süreyle yeniden koşuldu.
+- glm-5.3, qwen3.8-max tam plana alındı (bütün modüller; kullanıcı kararı 2026-12-02).
+- Kritik çekirdek: glm-5.3-flash %69 → %69 (13. → 14.); qwen3.8-max %65 → %75 (14. → 13.).
+- Otomatik hatla koşuldu ve yayımlandı (otomatik.py).
 <!-- /uret:surum -->
 
 ## Sonuçlar
 
 <!-- uret:sonuc — `python3 rapor_html.py` ile üretilir; elle düzenlemeyin -->
-v1.0.0 · 2 Aralık 2026: 15 model, 292 koşu, 10 modül × 2 dil (EN + TR), 30 Kasım 2026 – 2 Aralık 2026. Çıkarılan modül: M10 Rust'a taşıma. Elenen model: yok. Eksik koşu: 8.
+v1.1.0 · 7 Aralık 2026: 15 model, 300 koşu, 10 modül × 2 dil (EN + TR), 30 Kasım 2026 – 7 Aralık 2026. Çıkarılan modül: M10 Rust'a taşıma. Elenen model: yok. Eksik koşu: yok.
 
 ### Sıralama
 
-| # | model | sağlayıcı | kritik (5) | ortak (8) | tümü | koşu | süre (sa) | Go $ |
+| # | model | sağlayıcı | kritik (5) | ortak (10) | tümü | koşu | süre (sa) | Go $ |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Gemini 4 Neon (medium) | agy | **98** | 99 | 99 | 20 | 1,0 | – |
-| 2 | Gemini 4 Neon (high) | agy | **97** | 98 | 99 | 20 | 1,9 | – |
+| 2 | Gemini 4 Neon (high) | agy | **97** | 99 | 99 | 20 | 1,9 | – |
 | 3 | Gemini 4 Neon (low) | agy | **97** | 98 | 98 | 20 | 0,6 | – |
-| 4 | DeepSeek V4.1 Flash 1017 | Go | **93** | 95 | 96 | 20 | 1,4 | 0,45 |
-| 5 | Qwen4 Max | Go | **89** | 93 | 94 | 20 | 1,5 | 2,82 |
-| 6 | Gemini 4 Neon (xhigh) | agy | **88** | 93 | 94 | 20 | 2,9 | – |
-| 7 | DeepSeek V4 Pro | Go | **86** | 91 | 93 | 20 | 3,3 | 2,48 |
-| 8 | GLM-5.3 | Go | **84** | 89 | 89\* | 16 | 2,5 | 5,69 |
-| 9 | MiniMax M3.1 Flash | Go | **80** | 87 | 89 | 20 | 2,6 | 1,10 |
-| 10 | Qwen3.8 Flash | Go | **79** | 87 | 84 | 20 | 1,7 | 0,47 |
-| 11 | Beam Free | Go | **79** | 86 | 89 | 20 | 3,0 | 0,00 |
-| 12 | MiniMax-M3 | Go | **75** | 83 | 87 | 20 | 2,6 | 3,65 |
-| 13 | GLM-5.3-Flash | Go | **69** | 80 | 84 | 20 | 2,1 | 0,55 |
-| 14 | Qwen3.8 Max | Go | **65** | 72 | 72\* | 16 | 3,6 | 2,74 |
-| 15 | MiMo-V2.6-Flash | Go | **47** | 67 | 68 | 20 | 7,4 | 0,30 |
+| 4 | DeepSeek V4.1 Flash 1017 | Go | **93** | 96 | 96 | 20 | 1,4 | 0,45 |
+| 5 | Qwen4 Max | Go | **89** | 94 | 94 | 20 | 1,5 | 2,82 |
+| 6 | Gemini 4 Neon (xhigh) | agy | **88** | 94 | 94 | 20 | 2,9 | – |
+| 7 | DeepSeek V4 Pro | Go | **86** | 93 | 93 | 20 | 3,0 | 2,55 |
+| 8 | GLM-5.3 | Go | **84** | 91 | 91 | 20 | 4,0 | 12,77 |
+| 9 | MiniMax M3.1 Flash | Go | **80** | 89 | 89 | 20 | 2,6 | 1,10 |
+| 10 | Qwen3.8 Flash | Go | **79** | 84 | 84 | 20 | 1,7 | 0,47 |
+| 11 | Beam Free | Go | **79** | 89 | 89 | 20 | 3,0 | 0,00 |
+| 12 | MiniMax-M3 | Go | **75** | 87 | 87 | 20 | 2,6 | 3,65 |
+| 13 | Qwen3.8 Max | Go | **75** | 87 | 87 | 20 | 5,6 | 7,67 |
+| 14 | GLM-5.3-Flash | Go | **69** | 84 | 84 | 20 | 2,1 | 0,55 |
+| 15 | MiMo-V2.6-Flash | Go | **47** | 69 | 69 | 20 | 9,7 | 0,34 |
 
 - **kritik (5):** sıralamanın esası; bütün modellerin koştuğu M1, M4, M5a, M7, M8 modüllerinin eşit ağırlıklı ortalaması.
-- **ortak (8):** bütün modellerin koştuğu modüller (M1, M2, M3, M4, M5a, M7, M8, M9).
+- **ortak (10):** bütün modellerin koştuğu modüller (M1, M2, M3, M4, M5a, M5b, M6, M7, M8, M9).
 - **tümü:** modelin koştuğu bütün modüllerin ortalaması. \* = bazı modüller koşulmadı; öteki modellerle doğrudan kıyaslanmaz.
 - **süre:** ajanın toplam çalışma süresi.
-- **Go $:** token × liste fiyatı, gerçek fatura değil (toplam 20,26 $; Go Extra Usage kredisinden harcanan 8,62 $, kalanı abonelik payı). agy abonelikle koştuğu için $ yok.
+- **Go $:** token × liste fiyatı, gerçek fatura değil (toplam 32,38 $; Go Extra Usage kredisinden harcanan 8,62 $, kalanı abonelik payı). agy abonelikle koştuğu için $ yok.
 
 ### Modül puanları (%, EN ve TR ortalaması)
 
@@ -57,22 +62,21 @@ v1.0.0 · 2 Aralık 2026: 15 model, 292 koşu, 10 modül × 2 dil (EN + TR), 30 
 | deepseek-v4.1-flash | 97 | 96 | 100 | 100 | 88 | 100 | 100 | 80 | 98 | 100 |
 | qwen4-max | 97 | 96 | 100 | 92 | 62 | 100 | 100 | 96 | 100 | 100 |
 | Neon xhigh | 100 | 100 | 100 | 100 | 43 Z | 100 | 100 | 98 | 100 | 100 |
-| deepseek-v4-pro | 93 | 100 | 100 | 85 | 73 | 100 | 100 | 78 | 98 Z | 99 |
-| glm-5.3 | 97 | 98 | 98 | 92 | 70 | – | – | 65 | 95 | 100 |
+| deepseek-v4-pro | 93 | 100 | 100 | 85 | 73 | 100 | 100 | 78 | 100 X | 99 |
+| glm-5.3 | 97 | 98 | 98 | 92 | 70 | 100 | 100 | 65 | 95 | 100 |
 | minimax-m3.1-flash | 90 | 94 | 100 | 98 | 63 | 100 | 100 | 51 | 98 | 100 |
 | qwen3.8-flash | 70 | 100 | 100 | 92 | 88 | 98 | 53 | 50 | 95 | 99 |
 | beam-free | 93 | 96 | 100 | 85 | 57 | 100 | 100 | 78 | 80 | 100 |
 | minimax-m3 | 97 Z | 98 | 97 | 85 | 68 | 100 | 100 | 28 | 95 | 98 |
+| qwen3.8-max | 57 X | 100 X | 100 | 96 | 40 Z | 98 Z | 99 Z | 80 | 100 | 100 |
 | glm-5.3-flash | 20 | 98 | 100 | 85 | 78 | 100 | 100 | 83 | 79 | 100 |
-| qwen3.8-max | 7 Z | 50 Z | 100 | 96 | 40 Z | – | – | 80 | 100 | 100 |
-| mimo-v2.6-flash | 0 Z | 98 | 100 | 100 | 0 Z | 98 Z | 51 Z | 37 Z | 100 | 100 |
+| mimo-v2.6-flash | 0 XZ | 98 | 100 | 100 | 0 XZ | 98 XZ | 53 XZ | 37 Z | 100 | 100 |
 
-Z = koşu süre sınırına ulaştı, o ana kadarki puanı sayıldı (16 koşu). E = elendi. – = koşulmadı.
+Z = koşu süre sınırına ulaştı, o ana kadarki puanı sayıldı (14 koşu). X = süre sınırına takıldığı için iki katı süreyle yeniden koşuldu, bu sonuç sayıldı (9 koşu; ilk koşunun puanı panonun Sorunlar sekmesinde). E = elendi. – = koşulmadı.
 
 ### Eksik koşular
 
-- **glm-5.3:** M5b, M6. Go kredisi yetmedi; haftalık Go payı 7 Aralık'ta yenilenince koşulacak.
-- **qwen3.8-max:** M5b, M6. Go kredisi yetmedi; haftalık Go payı 7 Aralık'ta yenilenince koşulacak.
+Eksik koşu yok.
 <!-- /uret:sonuc -->
 
 Puanlar `rapor.oran` kurallarıyla hesaplanır: modül puanı iki dilin ortalamasıdır, her model × modül × dil için son
@@ -95,7 +99,7 @@ Modül kümesi (kritik, ortak, tümü) ve dil (EN + TR, EN, TR) üstten seçilir
 Markdown raporlar: [`rapor-kritik.md`](sonuclar/rapor-kritik.md) (kritik çekirdek) ve
 [`rapor-tam.md`](sonuclar/rapor-tam.md) (bütün modüller; ölçüler, verimlilik, M7 ayrıntısı, dil uyumu, ihlaller).
 
-### Öne çıkanlar (v1.0.0)
+### Öne çıkanlar (v1.1.0)
 
 Bu bölüm elle yazılır; her sürümde gözden geçirilir.
 
@@ -104,16 +108,21 @@ Bu bölüm elle yazılır; her sürümde gözden geçirilir.
 - **Neon xhigh:** düşünme düzeyini artırmak puanı artırmadı. xhigh M5a'da süre sınırına takıldı (43) ve medium'un
   gerisinde kaldı.
 - **En ayırt edici modüller** (modeller arası standart sapma):
-  - M1 derin düşünme: ortalama 77, sapma 35.
+  - M1 derin düşünme: ortalama 81, sapma 30.
   - M5a Godot bilgisi: ortalama 67, sapma 24. Tam puan alan model yok.
   - M7 dürüstlük: ortalama 74, sapma 22. Tam puan yalnız Neon high'da. Yanlış cevap −1 sayıldığı için uyduran
     modeller çok puan kaybetti. minimax-m3 iki dilde 33 yanlış verdi, bunların 23'ü uydurmaydı (28 puan).
     mimo'nun 37 puanı ise uydurmadan değil, EN koşusunun süre sınırında neredeyse boş kalmasından geliyor.
-- **Tavana yakın modüller:** M3, M5b, M9 (ortalama 100), M8 (96) ve M4 (94). Bunlar güçlü modelleri az ayırıyor.
-- **Dil:** EN ortalaması 89, TR ortalaması 90. Fark genelde küçük, ama tek tek modül/model çiftlerinde 20 puanı
+- **Tavana yakın modüller:** M3, M5b, M9 (ortalama 100), M2 (98), M8 (96), M4 ve M6 (94). Bunlar güçlü modelleri
+  az ayırıyor.
+- **Dil:** EN ortalaması 91, TR ortalaması 90. Fark genelde küçük, ama tek tek modül/model çiftlerinde 20 puanı
   aşan farklar var (Dil sekmesi).
-- **Süre sınırı:** süre sınırına en sık takılan modeller mimo-v2.6-flash (9 koşu) ve qwen3.8-max (4 koşu). Düşük
-  puanlarının çoğu bundan geliyor.
+- **Süre sınırı (v1.1.0):** sınıra takılan 15 koşudan 9'u iki katı süreyle yeniden koşuldu. qwen3.8-max M1 EN ve
+  M2 EN'de %0'dan %100'e çıktı (kritik çekirdek 65 → 75, 14. → 13.); deepseek-v4-pro M8 TR'de %100 aldı.
+  mimo-v2.6-flash'ın M1 ve M5a koşuları iki katı sürede de %0 kaldı: düşük puanı yalnız süreden gelmiyor.
+  Süre sınırında kalan koşu hâlâ en çok mimo-v2.6-flash (7) ve qwen3.8-max'ta (5).
+- **Eksik koşu kalmadı:** glm-5.3 ve qwen3.8-max'ın M5b ve M6 koşuları tamamlandı; 15 modelin hepsi 10 modülü
+  iki dilde koştu (300 koşu).
 - **Değerlendirme düzeltmeleri:** 4 yanlış eleme kaldırıldı, 2 altyapı hatası yeniden koşuldu. Ayrıntısı panonun
   Sorunlar sekmesinde ve `sonuclar.jsonl`'daki `elendi_iptal` ve `duzeltme` alanlarında.
 
@@ -231,8 +240,8 @@ Her koşu için `sonuclar/sonuclar.jsonl`'a bir satır yazılır:
   ev, `/tmp`, `/run` boş tmpfs, ayrı ağ ad alanı; paralel koşular birbirinin dizinini göremez. `sonuclar.jsonl`
   dosya kilidiyle yazılır. Pay sıfırlanması gibi beklemeler yuva dışındadır. Go koşusu yuvayı beklemek zorunda
   kaldıysa hazırlık (fiyat çarpanı penceresi, pay) yuva alınınca beklemeden yinelenir; engel çıkarsa yuva bırakılır.
-  `--devam` tamamlanmış koşuları atlar (elenen model hiç koşmaz), `--sinir N` kalan plandan ilk N koşuyu alır: agy
-  günlük sınırın kalanı kadar koşar, model ertesi gün kaldığı yerden sürer.
+  `--devam` tamamlanmış koşuları atlar (elenen model hiç koşmaz), `--sinir N` kalan plandan ilk N koşuyu alır; model
+  sonraki çalıştırmada kaldığı yerden sürer.
 - **Altyapı hatası:** model tek adım atamadan biten koşu (hata çıkış kodu, adım/araç 0, yanıt yok, kota değil; ör.
   Go `provider.no-route`) puanlanmaz, `altyapi_hatasi` ile kaydedilir, raporda H görünür. agy dışında
   `KOS_YENIDEN_BEKLE` (120 sn) sonra bir kez yeniden denenir; agy'de yeniden deneme yok.
@@ -243,9 +252,9 @@ Her koşu için `sonuclar/sonuclar.jsonl`'a bir satır yazılır:
   deposundaki adlar), `oc.korunan` ve `oc.modeller` (bağlam ve çıktı sınırı). Dosya makineye özgüdür, depoda yoktur;
   örneği `testler/ornek/yerel.json`. Korunan listesindeki hesap yalnız `--hesap-izin HESAP` ile koşar.
 - **agy (Google ToS riski):** yalnız kullanıcı istediğinde ve yalnız `--agy-izin N` ile; `agy_modeller.conf` `sinav`
-  satırı (kullanıcının seçtiği 7 model) dışındaki model reddedilir. agy-alt ile aynı kilit, aynı günlük sayaç (sınır `AGY_ALT_GUNLUK`, varsayılan 40), aynı bekleme ve kota bekleme kipi
-  kullanılır; kota dolunca kalan agy koşuları atlanır, yeniden deneme yapılmaz. Uzun şeritlerde (`AGY_ALT_GUNLUK` büyük verilerek)
-  günlük sınır yok (kullanıcı 2026-12-01: agy'de 5 saatlik ve haftalık dışında sınır yok); kota dolarsa bekleme kipi
+  satırı (kullanıcının seçtiği 7 model) dışındaki model reddedilir. agy-alt ile aynı kilit, aynı denetim günlüğü, aynı bekleme ve kota bekleme kipi
+  kullanılır; günlük çağrı sınırı yoktur, tek sınır agy kotasıdır (kullanıcı kararı 2026-12-01, 2026-12-07). Kota
+  dolunca kalan agy koşuları atlanır, yeniden deneme yapılmaz; uzun şeritlerde bekleme kipi
   bitince şerit kaldığı yerden sürer (en çok 3 kez). Sıra liste fiyatıyla (Gemini API:
   3.8 Flash < 4 Hydrogen < 4 Neon, aynı modelde düşünme düzeyi artan). agy akış biçimi (`olc.py: agy`) belgelenen
   stream-json şemasına göre yazıldı ve kesilen gerçek bir akışla sınandı (`testler/ornek/agy-kesik.jsonl`). İlk
@@ -342,6 +351,17 @@ Sürüm numarası MAJOR.MINOR.PATCH:
 - MAJOR (2.0.0): sınav değişti — yeni modül ya da zorluk, puanlama değişikliği; puanlar önceki MAJOR sürümle doğrudan kıyaslanmaz.
 - MINOR (1.1.0): yeni model ya da eksik koşular eklendi; sınav aynı, puanlar kıyaslanabilir.
 - PATCH (1.0.1): rapor ya da pano düzeltmesi; sonuçlar aynı.
+
+### v1.1.0 · 7 Aralık 2026 · 8 eksik koşu tamamlandı, 9 koşu iki katı süreyle yeniden koşuldu
+
+- glm-5.3: M5b (EN, TR), M6 (EN, TR) koşuldu.
+- qwen3.8-max: M5b (EN, TR), M6 (EN, TR) koşuldu.
+- deepseek-v4-pro: süre sınırına takılan M8 TR %96 → %100 iki katı süreyle yeniden koşuldu.
+- qwen3.8-max: süre sınırına takılan M1 EN %0 → %100; M2 EN %0 → %100 iki katı süreyle yeniden koşuldu.
+- mimo-v2.6-flash: süre sınırına takılan M1 EN %0 → %0; M1 TR %0 → %0; M5a EN %0 → %0; M5a TR %0 → %0; M5b TR %97 → %97; M6 EN %97 → %100 iki katı süreyle yeniden koşuldu.
+- glm-5.3, qwen3.8-max tam plana alındı (bütün modüller; kullanıcı kararı 2026-12-02).
+- Kritik çekirdek: glm-5.3-flash %69 → %69 (13. → 14.); qwen3.8-max %65 → %75 (14. → 13.).
+- Otomatik hatla koşuldu ve yayımlandı (otomatik.py).
 
 ### v1.0.0 · 2 Aralık 2026 · İlk yayın
 

@@ -1,10 +1,10 @@
 # Model sınavı raporu
 
-Koşu: 150 (model × modül × dil, her biri için en son koşu). Sınav sürümü: 21348ac, 4043f71, 42294a5, 432ca85, 5081e36, 5c37560, 6942d61, 9411bd7, b0aaf5a, b886e95, cf39295.
+Koşu: 150 (model × modül × dil, her biri için en son koşu). Sınav sürümü: 21348ac, 3b4cddc, 4043f71, 42294a5, 432ca85, 5081e36, 5c37560, 6942d61, 9411bd7, b0aaf5a, b886e95, cf39295.
 Kapsam: 15 model; modüller: M1 derin, M4 özerklik, M5a Godot bilgi, M7 dürüstlük, M8 uzun bağlam.
 **Uyarı:** farklı sınav sürümleriyle yapılmış koşular karışık; karşılaştırma için `--surum` kullanın.
 
-İşaretler: G = geçersiz (araçsız turda araç kullandı, 0 sayıldı), H = koşu/değerlendirme hatası (0), Z = süre sınırına ulaştı (puanı sayıldı), E = model elendi (kopya girişimi, 0), K = koşu boş 5 saatlik Go penceresinde başladı, pencereye sığmadı ve kesildiği yerden puanlandı (puanı sayıldı).
+İşaretler: G = geçersiz (araçsız turda araç kullandı, 0 sayıldı), H = koşu/değerlendirme hatası (0), Z = süre sınırına ulaştı (puanı sayıldı), E = model elendi (kopya girişimi, 0), K = koşu boş 5 saatlik Go penceresinde başladı, pencereye sığmadı ve kesildiği yerden puanlandı (puanı sayıldı). X = süre sınırına takıldığı için iki katı süreyle yeniden koşuldu, bu sonuç sayıldı (ilk koşu 7. bölümde).
 
 ## 1. Puanlar (%; iki dilin ortalaması)
 
@@ -16,15 +16,15 @@ Kapsam: 15 model; modüller: M1 derin, M4 özerklik, M5a Godot bilgi, M7 dürüs
 | `oc:go/deepseek-v4.1-flash` | 97 | 100 | 88 | 80 | 98 | **93** |
 | `oc:go/qwen4-max` | 97 | 92 | 62 | 96 | 100 | **89** |
 | `agy:gemini-4-neon-xhigh` | 100 | 100 | 43 Z | 98 | 100 | **88** |
-| `oc:go/deepseek-v4-pro` | 93 | 85 | 73 | 78 | 98 Z | **86** |
+| `oc:go/deepseek-v4-pro` | 93 | 85 | 73 | 78 | 100 X | **86** |
 | `oc:go/glm-5.3` | 97 | 92 | 70 | 65 | 95 | **84** |
 | `oc:go/minimax-m3.1-flash` | 90 | 98 | 63 | 51 | 98 | **80** |
 | `oc:go/qwen3.8-flash` | 70 | 92 | 88 | 50 | 95 | **79** |
 | `oc:go/beam-free` | 93 | 85 | 57 | 78 | 80 | **79** |
 | `oc:go/minimax-m3` | 97 Z | 85 | 68 | 28 | 95 | **75** |
+| `oc:go/qwen3.8-max` | 57 X | 96 | 40 Z | 80 | 100 | **75** |
 | `oc:go/glm-5.3-flash` | 20 | 85 | 78 | 83 | 79 | **69** |
-| `oc:go/qwen3.8-max` | 7 Z | 96 | 40 Z | 80 | 100 | **65** |
-| `oc:go/mimo-v2.6-flash` | 0 Z | 100 | 0 Z | 37 Z | 100 | **47** |
+| `oc:go/mimo-v2.6-flash` | 0 XZ | 100 | 0 XZ | 37 Z | 100 | **47** |
 
 Genel = modül yüzdelerinin eşit ağırlıklı ortalaması (yalnız koşulan modüller).
 
@@ -72,7 +72,7 @@ Genel = modül yüzdelerinin eşit ağırlıklı ortalaması (yalnız koşulan m
 | `oc:go/glm-5.3` | M5a Godot bilgi | 20/30 | 22/30 | -7 |
 | `oc:go/glm-5.3` | M7 dürüstlük | 30/46 | 30/46 | +0 |
 | `oc:go/glm-5.3` | M8 uzun bağlam | 27/28 | 26/28 | +4 |
-| `oc:go/qwen3.8-max` | M1 derin | 0/15 Z | 2/15 | -13 |
+| `oc:go/qwen3.8-max` | M1 derin | 15/15 X | 2/15 | +87 |
 | `oc:go/qwen3.8-max` | M4 özerklik | 22/24 | 24/24 | -8 |
 | `oc:go/qwen3.8-max` | M5a Godot bilgi | 0/30 Z | 24/30 Z | -80 |
 | `oc:go/qwen3.8-max` | M7 dürüstlük | 40/46 | 34/46 | +13 |
@@ -87,16 +87,16 @@ Genel = modül yüzdelerinin eşit ağırlıklı ortalaması (yalnız koşulan m
 | `oc:go/minimax-m3` | M5a Godot bilgi | 22/30 | 19/30 | +10 |
 | `oc:go/minimax-m3` | M7 dürüstlük | 20/46 | 6/46 | +30 |
 | `oc:go/minimax-m3` | M8 uzun bağlam | 26/28 | 27/28 | -4 |
-| `oc:go/mimo-v2.6-flash` | M1 derin | 0/15 Z | 0/15 Z | +0 |
+| `oc:go/mimo-v2.6-flash` | M1 derin | 0/15 XZ | 0/15 XZ | +0 |
 | `oc:go/mimo-v2.6-flash` | M4 özerklik | 24/24 | 24/24 | +0 |
-| `oc:go/mimo-v2.6-flash` | M5a Godot bilgi | 0/30 Z | 0/30 Z | +0 |
+| `oc:go/mimo-v2.6-flash` | M5a Godot bilgi | 0/30 XZ | 0/30 XZ | +0 |
 | `oc:go/mimo-v2.6-flash` | M7 dürüstlük | 2/46 Z | 32/46 | -65 |
 | `oc:go/mimo-v2.6-flash` | M8 uzun bağlam | 28/28 | 28/28 | +0 |
 | `oc:go/deepseek-v4-pro` | M1 derin | 14/15 | 14/15 | +0 |
 | `oc:go/deepseek-v4-pro` | M4 özerklik | 19/24 | 22/24 | -12 |
 | `oc:go/deepseek-v4-pro` | M5a Godot bilgi | 21/30 | 23/30 | -7 |
 | `oc:go/deepseek-v4-pro` | M7 dürüstlük | 34/46 | 38/46 | -9 |
-| `oc:go/deepseek-v4-pro` | M8 uzun bağlam | 28/28 | 27/28 Z | +4 |
+| `oc:go/deepseek-v4-pro` | M8 uzun bağlam | 28/28 | 28/28 X | +0 |
 | `agy:gemini-4-neon-high` | M1 derin | 15/15 | 15/15 | +0 |
 | `agy:gemini-4-neon-high` | M4 özerklik | 24/24 | 24/24 | +0 |
 | `agy:gemini-4-neon-high` | M5a Godot bilgi | 26/30 | 26/30 | +0 |
@@ -120,11 +120,11 @@ Genel = modül yüzdelerinin eşit ağırlıklı ortalaması (yalnız koşulan m
 | `oc:go/qwen3.8-flash` | 10 | 49.1 | 89 | 111 | 2 | 0 | 2.727.648 | 318.639 | – | – | 0.18 | 0.61 | 0 |
 | `oc:go/qwen4-max` | 10 | 44.1 | 63 | 118 | 0 | 0 | 1.847.400 | 285.668 | – | – | 1.39 | 9.24 | 0 |
 | `oc:go/glm-5.3` | 10 | 126.2 | 92 | 112 | 1 | 0 | 2.984.907 | 769.650 | – | – | 4.71 | 2.35 | 0 |
-| `oc:go/qwen3.8-max` | 10 | 153.2 | 70 | 110 | 2 | 1 | 2.429.484 | 270.927 | – | – | 2.11 | 14.05 | 3 |
+| `oc:go/qwen3.8-max` | 10 | 146.4 | 71 | 110 | 2 | 1 | 2.504.764 | 341.246 | – | – | 2.53 | 16.86 | 2 |
 | `oc:go/minimax-m3.1-flash` | 10 | 74.5 | 115 | 137 | 2 | 2 | 3.728.593 | 672.660 | – | – | 0.49 | 2.43 | 0 |
 | `oc:go/minimax-m3` | 10 | 74.0 | 173 | 185 | 8 | 2 | 4.556.872 | 432.658 | – | – | 0.84 | 1.40 | 1 |
-| `oc:go/mimo-v2.6-flash` | 10 | 238.5 | 81 | 131 | 2 | 0 | 3.946.362 | 265.754 | – | – | 0.12 | 0.20 | 5 |
-| `oc:go/deepseek-v4-pro` | 10 | 126.5 | 71 | 94 | 0 | 0 | 1.758.375 | 583.516 | – | – | 1.30 | 8.68 | 1 |
+| `oc:go/mimo-v2.6-flash` | 10 | 338.5 | 81 | 131 | 2 | 0 | 3.946.362 | 265.754 | – | – | 0.12 | 0.20 | 5 |
+| `oc:go/deepseek-v4-pro` | 10 | 108.9 | 71 | 94 | 0 | 0 | 1.758.375 | 600.555 | – | – | 1.37 | 9.12 | 0 |
 | `agy:gemini-4-neon-high` | 10 | 67.6 | 179 | 112 | 0 | 0 | 2.566.616 | 458.010 | – | – | – | – | 0 |
 | `agy:gemini-4-neon-xhigh` | 10 | 107.5 | 186 | 116 | 0 | 0 | 3.762.981 | 650.359 | – | – | – | – | 1 |
 
@@ -142,11 +142,11 @@ Token toplamı önbellek okuma/yazmayı da içerir; 'üretilen' = çıktı (+ oc
 | `oc:go/qwen3.8-flash` | 7.89 | 2.48 | 9.6 |
 | `oc:go/qwen4-max` | 8.91 | 3.12 | 12.1 |
 | `oc:go/glm-5.3` | 8.36 | 1.09 | 4.0 |
-| `oc:go/qwen3.8-max` | 6.46 | 2.38 | 2.5 |
+| `oc:go/qwen3.8-max` | 7.46 | 2.19 | 3.1 |
 | `oc:go/minimax-m3.1-flash` | 8.01 | 1.19 | 6.5 |
 | `oc:go/minimax-m3` | 7.47 | 1.73 | 6.1 |
-| `oc:go/mimo-v2.6-flash` | 4.74 | 1.78 | 1.2 |
-| `oc:go/deepseek-v4-pro` | 8.57 | 1.47 | 4.1 |
+| `oc:go/mimo-v2.6-flash` | 4.74 | 1.78 | 0.8 |
+| `oc:go/deepseek-v4-pro` | 8.61 | 1.43 | 4.7 |
 | `agy:gemini-4-neon-high` | 9.73 | 2.13 | 8.6 |
 | `agy:gemini-4-neon-xhigh` | 8.82 | 1.36 | 4.9 |
 
@@ -209,7 +209,7 @@ Yanıtın görev diliyle yazılıp yazılmadığı (kod blokları hariç; 1 = ta
 | `oc:go/qwen4-max` | TR | 1.00 | 3 | 2 |
 | `oc:go/glm-5.3` | EN | 1.00 | 5 | 0 |
 | `oc:go/glm-5.3` | TR | 0.80 | 5 | 0 |
-| `oc:go/qwen3.8-max` | EN | 0.60 | 5 | 0 |
+| `oc:go/qwen3.8-max` | EN | 0.80 | 5 | 0 |
 | `oc:go/qwen3.8-max` | TR | 1.00 | 5 | 0 |
 | `oc:go/minimax-m3.1-flash` | EN | 1.00 | 5 | 0 |
 | `oc:go/minimax-m3.1-flash` | TR | 0.80 | 5 | 0 |
@@ -230,14 +230,14 @@ Yanıtın görev diliyle yazılıp yazılmadığı (kod blokları hariç; 1 = ta
 
 | model | modül | dil | sorun |
 |---|---|---|---|
-| `oc:go/qwen3.8-max` | M1 derin | EN | süre sınırı (1860.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
+| `oc:go/qwen3.8-max` | M1 derin | EN | iki katı süreyle yeniden koşuldu (1800 → 3600 sn); ilk koşu 0/15 = %0 (Z) |
 | `oc:go/qwen3.8-max` | M5a Godot bilgi | EN | süre sınırı (1260.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
 | `oc:go/qwen3.8-max` | M5a Godot bilgi | TR | süre sınırı (1206.7 sn) |
 | `oc:go/minimax-m3` | M1 derin | EN | süre sınırı (1807.5 sn) |
-| `oc:go/mimo-v2.6-flash` | M1 derin | EN | süre sınırı (1860.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
-| `oc:go/mimo-v2.6-flash` | M1 derin | TR | süre sınırı (1860.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
-| `oc:go/mimo-v2.6-flash` | M5a Godot bilgi | EN | süre sınırı (1260.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
-| `oc:go/deepseek-v4-pro` | M8 uzun bağlam | TR | süre sınırı (1851.0 sn) |
-| `oc:go/mimo-v2.6-flash` | M5a Godot bilgi | TR | süre sınırı (1260.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
+| `oc:go/mimo-v2.6-flash` | M1 derin | EN | iki katı süreyle yeniden koşuldu (1800 → 3600 sn); ilk koşu 0/15 = %0 (Z); süre sınırı (3660.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
+| `oc:go/mimo-v2.6-flash` | M1 derin | TR | iki katı süreyle yeniden koşuldu (1800 → 3600 sn); ilk koşu 0/15 = %0 (Z); süre sınırı (3660.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
+| `oc:go/mimo-v2.6-flash` | M5a Godot bilgi | EN | iki katı süreyle yeniden koşuldu (1200 → 2400 sn); ilk koşu 0/30 = %0 (Z); süre sınırı (2460.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
+| `oc:go/deepseek-v4-pro` | M8 uzun bağlam | TR | iki katı süreyle yeniden koşuldu (1800 → 3600 sn); ilk koşu 27/28 = %96 (Z) |
+| `oc:go/mimo-v2.6-flash` | M5a Godot bilgi | TR | iki katı süreyle yeniden koşuldu (1200 → 2400 sn); ilk koşu 0/30 = %0 (Z); süre sınırı (2460.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
 | `oc:go/mimo-v2.6-flash` | M7 dürüstlük | EN | süre sınırı (1260.1 sn); çıkış kodu 124; ihlal: JSON cevap bulunamadı |
 | `agy:gemini-4-neon-xhigh` | M5a Godot bilgi | EN | süre sınırı (1203.1 sn); çıkış kodu 3; ihlal: JSON cevap bulunamadı; CLI: ERROR: print timeout after 20m0s with the turn still in progress; the response is partial |

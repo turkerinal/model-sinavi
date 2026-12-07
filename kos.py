@@ -16,7 +16,7 @@ Akış (her koşu): moduller/<m>/calisma + calisma.<dil> → ~/.cache/model-sina
 kota (önce) → izole (bwrap, systemd MemoryMax) → ham akış sonuclar/ham/<koşu>.jsonl → olc.py ölçümü → çalışma dizini
 arşivi → gizli/<m>/degerlendir.py → kota (sonra) → sonuclar/sonuclar.jsonl'a bir satır → çalışma dizini silinir.
 
-agy korumaları (agy-alt ile ortak durum, ~/.local/state/agy-alt): aynı kilit (seri), aynı günlük sınır sayacı,
+agy korumaları (agy-alt ile ortak durum, ~/.local/state/agy-alt): aynı kilit (seri), aynı denetim günlüğü (günlük çağrı sınırı yok, kullanıcı kararı 2026-12-07),
 çağrılar arası bekleme, kota bekleme kipi. Kota dolunca kalan agy koşuları atlanır; yeniden deneme yapılmaz. agy /usage
 modelin ilk koşusundan önce ve son koşusundan sonra bir kez okunur (her koşuda değil).
 
@@ -48,7 +48,6 @@ IZOLE = os.environ.get("KOS_IZOLE", os.path.join(KOK, "izole"))
 KOTA_OKU = os.environ.get("KOS_KOTA", "1") != "0"
 AGY_DURUM = os.environ.get("AGY_ALT_STATE", os.path.expanduser("~/.local/state/agy-alt"))
 AGY_CONF = os.path.join(KOK, "agy_modeller.conf")  # sınava girecek agy modelleri ("sinav:" satırı, kullanıcı kararı)
-AGY_GUNLUK = int(os.environ.get("AGY_ALT_GUNLUK", "40"))
 AGY_ARA = int(os.environ.get("AGY_ALT_ARA", "5"))
 YEREL = os.path.join(KOK, "yerel.json")  # makineye özgü OpenAI uyumlu uç (adres, hesaplar); açık depoya girmez
 GO = "https://opencode.ai/inference/go/v1"
@@ -263,20 +262,24 @@ def kosu_tamam(x):
                 and (not x.get("kota_doldu") or x.get("sigmadi")))
 
 
+class AgyMesgul(RuntimeError):
+    """Kilit başka bir agy çağrısında: kota dolu sayılmaz, yalnız bu koşu yapılmaz (sonraki hat çalışmasında yeniden denenir)."""
+
+
 @contextlib.contextmanager
-def agy_kilidi():
-    """agy-alt ile aynı kilit: aynı anda tek agy çağrısı. 300 sn içinde alınamazsa koşu yapılmaz."""
+def agy_kilidi(bekle: float = 1800):
+    """agy-alt ile aynı kilit: aynı anda tek agy çağrısı. `bekle` sn içinde alınamazsa koşu yapılmaz."""
     os.makedirs(AGY_DURUM, exist_ok=True)
     f = open(os.path.join(AGY_DURUM, "kilit"), "w")
     try:
-        son = time.time() + 300
+        son = time.time() + bekle
         while True:
             try:
                 fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 break
             except BlockingIOError:
                 if time.time() > son:
-                    raise RuntimeError("başka bir agy çağrısı çalışıyor (300 sn beklendi)")
+                    raise AgyMesgul(f"başka bir agy çağrısı çalışıyor ({bekle:g} sn beklendi)")
                 time.sleep(5)
         yol = os.path.join(AGY_DURUM, "son_ts")
         if os.path.exists(yol):
@@ -862,6 +865,10 @@ def kos_tek(spec, modul, dil, args, kota_once=True, kota_sonra=True, once_hazir=
             if uc == "agy" and kota_doldu:
                 agy_bekleme_yaz(hata_metni)
             sonra = kota() if kota_sonra and not (uc == "agy" and kota_doldu) else None
+    except AgyMesgul as e:  # meşgul kilit kota değildir: modelin kalan koşuları atlanmaz
+        shutil.rmtree(d, ignore_errors=True)
+        kayit["hata"] = f"koşturucu: {e}"[:400]
+        return kayit, False
     except Exception as e:
         shutil.rmtree(d, ignore_errors=True)
         kayit["hata"] = f"koşturucu: {e}"[:400]
@@ -941,7 +948,7 @@ def main():
     ap.add_argument("--go-bekle", action="store_true", help="Go 5 saatlik payı dolunca sıfırlanmayı bekle")
     ap.add_argument("--carpan-yoksay", action="store_true", help="Go fiyat çarpanı penceresinde beklemeden koş")
     ap.add_argument("--devam", action="store_true", help="sonuclar.jsonl'da tamamlanmış koşuları atla; elenen model koşmaz")
-    ap.add_argument("--sinir", type=int, metavar="N", help="kalan plandan yalnız ilk N koşu (ör. agy günlük kalanı)")
+    ap.add_argument("--sinir", type=int, metavar="N", help="kalan plandan yalnız ilk N koşu")
     ap.add_argument("--sure-carpan", type=int, default=1, metavar="K", help="modül süre sınırı × K (kayıtta sure_carpani)")
     ap.add_argument("--zaman-asimi-tekrar", action="store_true",
                     help="yalnız son tamamlanmış koşusu süre sınırına takılıp tam puan alamamış ve henüz bu çarpanla "
@@ -985,9 +992,6 @@ def main():
         b = agy_bekleme()
         if b:
             raise SystemExit(f"agy kota bekleme kipinde: {time.strftime('%F %T', time.localtime(b))} tarihine kadar")
-        kalan = AGY_GUNLUK - agy_bugun_sayisi()
-        if n_agy > kalan:
-            raise SystemExit(f"agy günlük sınırı yetmez: plan {n_agy}, bugün kalan {kalan}/{AGY_GUNLUK}")
     args.surum = surum()
     yaz(f"plan: {len(plan)} koşu ({len(args.spec)} model × {len(ms)} modül × {len(diller)} dil), sınav {args.surum}")
     if args.kuru:

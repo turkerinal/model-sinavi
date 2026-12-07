@@ -220,13 +220,12 @@ class Kos(unittest.TestCase):
         self.assertNotEqual(p2.returncode, 0)
         self.assertIn("bekleme", p2.stderr)
 
-    def test_agy_gunluk_sinir_ve_izin(self):
+    def test_agy_gunluk_sinir_yok_ve_izin(self):
         with open(os.path.join(self.agy, "gunluk.jsonl"), "w") as f:
-            for _ in range(39):
+            for _ in range(100):
                 f.write(json.dumps({"gun": time.strftime("%F")}, separators=(",", ":")) + "\n")
-        p = self.kos("-m", "m1", "--agy-izin", "2", "agy:gemini-4-neon-low")
-        self.assertNotEqual(p.returncode, 0)
-        self.assertIn("günlük sınır", p.stderr)
+        p = self.kos("--kuru", "-m", "m1", "--agy-izin", "2", "agy:gemini-4-neon-low")
+        self.assertNotIn("günlük", p.stderr, "günlük çağrı sınırı yok (kullanıcı kararı 2026-12-07)")
         p = self.kos("-m", "m1", "-d", "tr", "agy:gemini-4-neon-low")
         self.assertIn("--agy-izin", p.stderr)
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "sonuc")), "izinsiz hiçbir koşu başlamamalı")
@@ -364,7 +363,7 @@ class Kos(unittest.TestCase):
         self.assertEqual(len(self.kayitlar()), 1, "elenme kalıcı; her devamda yeni atlama kaydı yazılmaz")
 
     def test_devam_agy_gunluk_kalan_kadar(self):
-        """agy günlük sınırın kalanı kadar koşar (--sinir), model ertesi gün kaldığı yerden sürer (--devam)."""
+        """--sinir N kalan plandan ilk N koşuyu alır, model sonraki çalıştırmada kaldığı yerden sürer (--devam)."""
         with open(os.path.join(self.agy, "gunluk.jsonl"), "w") as f:
             for _ in range(38):
                 f.write(json.dumps({"gun": time.strftime("%F")}, separators=(",", ":")) + "\n")
@@ -1062,3 +1061,22 @@ class KimlikTasi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AgyMesgulKilit(unittest.TestCase):
+    """Meşgul agy kilidi kota sayılmaz: AgyMesgul fırlatılır (kos_bir bunu dur=False döndürür)."""
+
+    def test_mesgul_kilit_agymesgul(self):
+        import fcntl, tempfile
+        from unittest import mock
+        import kos
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(kos, "AGY_DURUM", d):
+            tut = open(os.path.join(d, "kilit"), "w")
+            fcntl.flock(tut, fcntl.LOCK_EX)
+            try:
+                with self.assertRaises(kos.AgyMesgul):
+                    with kos.agy_kilidi(bekle=0):
+                        pass
+            finally:
+                tut.close()
+        self.assertTrue(issubclass(kos.AgyMesgul, RuntimeError))

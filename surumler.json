@@ -8,6 +8,21 @@
   ],
   "surumler": [
     {
+      "surum": "1.1.0",
+      "tarih": "2026-12-07",
+      "baslik": "8 eksik koşu tamamlandı, 9 koşu iki katı süreyle yeniden koşuldu",
+      "degisiklikler": [
+        "glm-5.3: M5b (EN, TR), M6 (EN, TR) koşuldu.",
+        "qwen3.8-max: M5b (EN, TR), M6 (EN, TR) koşuldu.",
+        "deepseek-v4-pro: süre sınırına takılan M8 TR %96 → %100 iki katı süreyle yeniden koşuldu.",
+        "qwen3.8-max: süre sınırına takılan M1 EN %0 → %100; M2 EN %0 → %100 iki katı süreyle yeniden koşuldu.",
+        "mimo-v2.6-flash: süre sınırına takılan M1 EN %0 → %0; M1 TR %0 → %0; M5a EN %0 → %0; M5a TR %0 → %0; M5b TR %97 → %97; M6 EN %97 → %100 iki katı süreyle yeniden koşuldu.",
+        "glm-5.3, qwen3.8-max tam plana alındı (bütün modüller; kullanıcı kararı 2026-12-02).",
+        "Kritik çekirdek: glm-5.3-flash %69 → %69 (13. → 14.); qwen3.8-max %65 → %75 (14. → 13.).",
+        "Otomatik hatla koşuldu ve yayımlandı (otomatik.py)."
+      ]
+    },
+    {
       "surum": "1.0.0",
       "tarih": "2026-12-02",
       "baslik": "İlk yayın",
