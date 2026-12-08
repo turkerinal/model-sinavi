@@ -1,7 +1,7 @@
 {
   "aciklama": "Pano kapsamı (kullanıcı kararları 2026-12-01). plan 'tam' = bütün modüller (çıkarılanlar hariç), 'kritik' = kritik çekirdek. Kapsam dışı modellerin kayıtları panoda gösterilmez; planda olmayan modüllerin eski sonuçları soluk gösterilir. iceman-contributor-free çıkarıldı (kullanıcı kararı 2026-12-01 gece: Go, eğitime veri toplayan modeli hesabın gizlilik ayarı yüzünden reddetti; ayar açılmadı). 2026-12-01 gece bütün modeller tam plana alındı (kullanıcı: \"Eksik kalanlara da modelleri koştur Rust hariç hepsini tamamlasınlar\"). qwen3.8-max ve glm-5.3: kritik çekirdek + yalnız ucuz modüller M2, M3, M9 (kullanıcı kararı 2026-12-01 gece: pahalı M5b ve M6 kalan krediye sığmadı). 2026-12-02: bütün modeller tam plana alındı (kullanıcı: \"tüm testleri çözdür\"); eksik koşular, süre sınırına takılan koşuların iki katı süreyle tekrarı ve en sonda M10 Rust otomatik hatla (otomatik.py) koşulur; M10 ilk M10 sonucuyla panoya girer.",
   "kritik": ["m1-derin", "m4-ozerklik", "m5a-godot-bilgi", "m7-durustluk", "m8-uzun-baglam"],
-  "cikarilan": ["m10-rust"],
+  "cikarilan": [],
   "modeller": [
     {"spec": "agy:gemini-4-neon-low", "plan": "tam"},
     {"spec": "agy:gemini-4-neon-medium", "plan": "tam"},
@@ -9,14 +9,14 @@
     {"spec": "agy:gemini-4-neon-xhigh", "plan": "tam"},
     {"spec": "oc:go/beam-free", "plan": "tam"},
     {"spec": "oc:go/deepseek-v4.1-flash", "plan": "tam"},
-    {"spec": "oc:go/glm-5.3-flash", "plan": "tam"},
-    {"spec": "oc:go/qwen3.8-flash", "plan": "tam"},
-    {"spec": "oc:go/glm-5.3", "plan": "tam"},
-    {"spec": "oc:go/deepseek-v4-pro", "plan": "tam"},
-    {"spec": "oc:go/qwen4-max", "plan": "tam"},
-    {"spec": "oc:go/qwen3.8-max", "plan": "tam"},
-    {"spec": "oc:go/mimo-v2.6-flash", "plan": "tam"},
-    {"spec": "oc:go/minimax-m3.1-flash", "plan": "tam"},
-    {"spec": "oc:go/minimax-m3", "plan": "tam"}
+    {"spec": "oc:go/glm-5.3-flash", "plan": "tam", "not": "eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor"},
+    {"spec": "oc:go/qwen3.8-flash", "plan": "tam", "not": "eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor"},
+    {"spec": "oc:go/glm-5.3", "plan": "tam", "not": "eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor"},
+    {"spec": "oc:go/deepseek-v4-pro", "plan": "tam", "not": "eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor"},
+    {"spec": "oc:go/qwen4-max", "plan": "tam", "not": "eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor"},
+    {"spec": "oc:go/qwen3.8-max", "plan": "tam", "not": "eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor"},
+    {"spec": "oc:go/mimo-v2.6-flash", "plan": "tam", "not": "eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor"},
+    {"spec": "oc:go/minimax-m3.1-flash", "plan": "tam", "not": "eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor"},
+    {"spec": "oc:go/minimax-m3", "plan": "tam", "not": "eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor"}
   ]
 }

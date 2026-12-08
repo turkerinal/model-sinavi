@@ -8,6 +8,20 @@
   ],
   "surumler": [
     {
+      "surum": "1.2.0",
+      "tarih": "2026-12-08",
+      "baslik": "6 eksik koşu tamamlandı, 1 koşu iki katı süreyle yeniden koşuldu, M10 Rust eklendi",
+      "degisiklikler": [
+        "Neon medium: M10 (EN, TR) koşuldu.",
+        "Neon high: M10 (EN, TR) koşuldu.",
+        "Neon xhigh: M10 (EN, TR) koşuldu.",
+        "Neon xhigh: süre sınırına takılan M5a EN %0 → %87 iki katı süreyle yeniden koşuldu.",
+        "M10 Rust karşılaştırmaya eklendi: sıralama yine kritik çekirdekle; M10'u henüz koşulmamış modeller eksik listesinde.",
+        "Kritik çekirdek: Neon low %97 → %97 (3. → 4.); Neon xhigh %88 → %97 (6. → 3.); deepseek-v4.1-flash %93 → %93 (4. → 5.); qwen4-max %89 → %89 (5. → 6.).",
+        "Otomatik hatla koşuldu ve yayımlandı (otomatik.py)."
+      ]
+    },
+    {
       "surum": "1.1.0",
       "tarih": "2026-12-07",
       "baslik": "8 eksik koşu tamamlandı, 9 koşu iki katı süreyle yeniden koşuldu",

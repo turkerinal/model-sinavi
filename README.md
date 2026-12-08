@@ -5,78 +5,85 @@ yalnız deterministik puanlamayla karşılaştıran sınav. Her cevap anahtarı 
 puanlamada dil modeli hakem yoktur.
 
 <!-- uret:surum — bu bölüm `python3 rapor_html.py` ile surumler.json ve sonuçlardan üretilir; elle düzenlemeyin -->
-**Güncel sürüm: v1.1.0 · 7 Aralık 2026** · 8 eksik koşu tamamlandı, 9 koşu iki katı süreyle yeniden koşuldu
+**Güncel sürüm: v1.2.0 · 8 Aralık 2026** · 6 eksik koşu tamamlandı, 1 koşu iki katı süreyle yeniden koşuldu, M10 Rust eklendi
 
-**[Etkileşimli raporu indir (model-sinavi-v1.1.0.html)](https://github.com/turkerinal/model-sinavi/releases/download/v1.1.0/model-sinavi-v1.1.0.html)**: tek dosya, internet gerekmez; çift tıklayınca tarayıcıda açılır, telefona uyumludur. Depodaki kopyası: [sonuclar/model-sinavi-v1.1.0.html](sonuclar/model-sinavi-v1.1.0.html). Önceki sürümler: [sürüm geçmişi](#sürüm-geçmişi).
+**[Etkileşimli raporu indir (model-sinavi-v1.2.0.html)](https://github.com/turkerinal/model-sinavi/releases/download/v1.2.0/model-sinavi-v1.2.0.html)**: tek dosya, internet gerekmez; çift tıklayınca tarayıcıda açılır, telefona uyumludur. Depodaki kopyası: [sonuclar/model-sinavi-v1.2.0.html](sonuclar/model-sinavi-v1.2.0.html). Önceki sürümler: [sürüm geçmişi](#sürüm-geçmişi).
 
 Bu sürümde:
 
-- glm-5.3: M5b (EN, TR), M6 (EN, TR) koşuldu.
-- qwen3.8-max: M5b (EN, TR), M6 (EN, TR) koşuldu.
-- deepseek-v4-pro: süre sınırına takılan M8 TR %96 → %100 iki katı süreyle yeniden koşuldu.
-- qwen3.8-max: süre sınırına takılan M1 EN %0 → %100; M2 EN %0 → %100 iki katı süreyle yeniden koşuldu.
-- mimo-v2.6-flash: süre sınırına takılan M1 EN %0 → %0; M1 TR %0 → %0; M5a EN %0 → %0; M5a TR %0 → %0; M5b TR %97 → %97; M6 EN %97 → %100 iki katı süreyle yeniden koşuldu.
-- glm-5.3, qwen3.8-max tam plana alındı (bütün modüller; kullanıcı kararı 2026-12-02).
-- Kritik çekirdek: glm-5.3-flash %69 → %69 (13. → 14.); qwen3.8-max %65 → %75 (14. → 13.).
+- Neon medium: M10 (EN, TR) koşuldu.
+- Neon high: M10 (EN, TR) koşuldu.
+- Neon xhigh: M10 (EN, TR) koşuldu.
+- Neon xhigh: süre sınırına takılan M5a EN %0 → %87 iki katı süreyle yeniden koşuldu.
+- M10 Rust karşılaştırmaya eklendi: sıralama yine kritik çekirdekle; M10'u henüz koşulmamış modeller eksik listesinde.
+- Kritik çekirdek: Neon low %97 → %97 (3. → 4.); Neon xhigh %88 → %97 (6. → 3.); deepseek-v4.1-flash %93 → %93 (4. → 5.); qwen4-max %89 → %89 (5. → 6.).
 - Otomatik hatla koşuldu ve yayımlandı (otomatik.py).
 <!-- /uret:surum -->
 
 ## Sonuçlar
 
 <!-- uret:sonuc — `python3 rapor_html.py` ile üretilir; elle düzenlemeyin -->
-v1.1.0 · 7 Aralık 2026: 15 model, 300 koşu, 10 modül × 2 dil (EN + TR), 30 Kasım 2026 – 7 Aralık 2026. Çıkarılan modül: M10 Rust'a taşıma. Elenen model: yok. Eksik koşu: yok.
+v1.2.0 · 8 Aralık 2026: 15 model, 312 koşu, 11 modül × 2 dil (EN + TR), 30 Kasım 2026 – 8 Aralık 2026. Elenen model: yok. Eksik koşu: 18.
 
 ### Sıralama
 
 | # | model | sağlayıcı | kritik (5) | ortak (10) | tümü | koşu | süre (sa) | Go $ |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Gemini 4 Neon (medium) | agy | **98** | 99 | 99 | 20 | 1,0 | – |
-| 2 | Gemini 4 Neon (high) | agy | **97** | 99 | 99 | 20 | 1,9 | – |
-| 3 | Gemini 4 Neon (low) | agy | **97** | 98 | 98 | 20 | 0,6 | – |
-| 4 | DeepSeek V4.1 Flash 1017 | Go | **93** | 96 | 96 | 20 | 1,4 | 0,45 |
-| 5 | Qwen4 Max | Go | **89** | 94 | 94 | 20 | 1,5 | 2,82 |
-| 6 | Gemini 4 Neon (xhigh) | agy | **88** | 94 | 94 | 20 | 2,9 | – |
-| 7 | DeepSeek V4 Pro | Go | **86** | 93 | 93 | 20 | 3,0 | 2,55 |
-| 8 | GLM-5.3 | Go | **84** | 91 | 91 | 20 | 4,0 | 12,77 |
-| 9 | MiniMax M3.1 Flash | Go | **80** | 89 | 89 | 20 | 2,6 | 1,10 |
-| 10 | Qwen3.8 Flash | Go | **79** | 84 | 84 | 20 | 1,7 | 0,47 |
-| 11 | Beam Free | Go | **79** | 89 | 89 | 20 | 3,0 | 0,00 |
-| 12 | MiniMax-M3 | Go | **75** | 87 | 87 | 20 | 2,6 | 3,65 |
-| 13 | Qwen3.8 Max | Go | **75** | 87 | 87 | 20 | 5,6 | 7,67 |
-| 14 | GLM-5.3-Flash | Go | **69** | 84 | 84 | 20 | 2,1 | 0,55 |
-| 15 | MiMo-V2.6-Flash | Go | **47** | 69 | 69 | 20 | 9,7 | 0,34 |
+| 1 | Gemini 4 Neon (medium) | agy | **98** | 99 | 99 | 22 | 1,4 | – |
+| 2 | Gemini 4 Neon (high) | agy | **97** | 99 | 99 | 22 | 2,6 | – |
+| 3 | Gemini 4 Neon (xhigh) | agy | **97** | 98 | 99 | 22 | 3,9 | – |
+| 4 | Gemini 4 Neon (low) | agy | **97** | 98 | 97 | 22 | 0,7 | – |
+| 5 | DeepSeek V4.1 Flash 1017 | Go | **93** | 96 | 96 | 22 | 2,7 | 0,84 |
+| 6 | Qwen4 Max | Go | **89** | 94 | 94\* | 20 | 1,5 | 2,82 |
+| 7 | DeepSeek V4 Pro | Go | **86** | 93 | 93\* | 20 | 3,0 | 2,55 |
+| 8 | GLM-5.3 | Go | **84** | 91 | 91\* | 20 | 4,0 | 12,77 |
+| 9 | MiniMax M3.1 Flash | Go | **80** | 89 | 89\* | 20 | 2,6 | 1,10 |
+| 10 | Qwen3.8 Flash | Go | **79** | 84 | 84\* | 20 | 1,7 | 0,47 |
+| 11 | Beam Free | Go | **79** | 89 | 89 | 22 | 3,9 | 0,00 |
+| 12 | MiniMax-M3 | Go | **75** | 87 | 87\* | 20 | 2,6 | 3,65 |
+| 13 | Qwen3.8 Max | Go | **75** | 87 | 87\* | 20 | 5,6 | 7,67 |
+| 14 | GLM-5.3-Flash | Go | **69** | 84 | 84\* | 20 | 2,1 | 0,55 |
+| 15 | MiMo-V2.6-Flash | Go | **47** | 69 | 69\* | 20 | 9,7 | 0,34 |
 
 - **kritik (5):** sıralamanın esası; bütün modellerin koştuğu M1, M4, M5a, M7, M8 modüllerinin eşit ağırlıklı ortalaması.
 - **ortak (10):** bütün modellerin koştuğu modüller (M1, M2, M3, M4, M5a, M5b, M6, M7, M8, M9).
 - **tümü:** modelin koştuğu bütün modüllerin ortalaması. \* = bazı modüller koşulmadı; öteki modellerle doğrudan kıyaslanmaz.
 - **süre:** ajanın toplam çalışma süresi.
-- **Go $:** token × liste fiyatı, gerçek fatura değil (toplam 32,38 $; Go Extra Usage kredisinden harcanan 8,62 $, kalanı abonelik payı). agy abonelikle koştuğu için $ yok.
+- **Go $:** token × liste fiyatı, gerçek fatura değil (toplam 32,77 $; Go Extra Usage kredisinden harcanan 8,62 $, kalanı abonelik payı). agy abonelikle koştuğu için $ yok.
 
 ### Modül puanları (%, EN ve TR ortalaması)
 
-| model | M1 | M2 | M3 | M4 | M5a | M5b | M6 | M7 | M8 | M9 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Neon medium | 100 | 100 | 100 | 100 | 93 | 100 | 100 | 97 | 100 | 100 |
-| Neon high | 100 | 100 | 100 | 100 | 87 | 100 | 100 | 100 | 100 | 100 |
-| Neon low | 100 | 100 | 100 | 100 | 92 | 100 | 100 | 92 | 100 | 100 |
-| deepseek-v4.1-flash | 97 | 96 | 100 | 100 | 88 | 100 | 100 | 80 | 98 | 100 |
-| qwen4-max | 97 | 96 | 100 | 92 | 62 | 100 | 100 | 96 | 100 | 100 |
-| Neon xhigh | 100 | 100 | 100 | 100 | 43 Z | 100 | 100 | 98 | 100 | 100 |
-| deepseek-v4-pro | 93 | 100 | 100 | 85 | 73 | 100 | 100 | 78 | 100 X | 99 |
-| glm-5.3 | 97 | 98 | 98 | 92 | 70 | 100 | 100 | 65 | 95 | 100 |
-| minimax-m3.1-flash | 90 | 94 | 100 | 98 | 63 | 100 | 100 | 51 | 98 | 100 |
-| qwen3.8-flash | 70 | 100 | 100 | 92 | 88 | 98 | 53 | 50 | 95 | 99 |
-| beam-free | 93 | 96 | 100 | 85 | 57 | 100 | 100 | 78 | 80 | 100 |
-| minimax-m3 | 97 Z | 98 | 97 | 85 | 68 | 100 | 100 | 28 | 95 | 98 |
-| qwen3.8-max | 57 X | 100 X | 100 | 96 | 40 Z | 98 Z | 99 Z | 80 | 100 | 100 |
-| glm-5.3-flash | 20 | 98 | 100 | 85 | 78 | 100 | 100 | 83 | 79 | 100 |
-| mimo-v2.6-flash | 0 XZ | 98 | 100 | 100 | 0 XZ | 98 XZ | 53 XZ | 37 Z | 100 | 100 |
+| model | M1 | M2 | M3 | M4 | M5a | M5b | M6 | M7 | M8 | M9 | M10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Neon medium | 100 | 100 | 100 | 100 | 93 | 100 | 100 | 97 | 100 | 100 | 100 |
+| Neon high | 100 | 100 | 100 | 100 | 87 | 100 | 100 | 100 | 100 | 100 | 100 |
+| Neon xhigh | 100 | 100 | 100 | 100 | 87 X | 100 | 100 | 98 | 100 | 100 | 100 |
+| Neon low | 100 | 100 | 100 | 100 | 92 | 100 | 100 | 92 | 100 | 100 | 87 |
+| deepseek-v4.1-flash | 97 | 96 | 100 | 100 | 88 | 100 | 100 | 80 | 98 | 100 | 100 Z |
+| qwen4-max | 97 | 96 | 100 | 92 | 62 | 100 | 100 | 96 | 100 | 100 | – |
+| deepseek-v4-pro | 93 | 100 | 100 | 85 | 73 | 100 | 100 | 78 | 100 X | 99 | – |
+| glm-5.3 | 97 | 98 | 98 | 92 | 70 | 100 | 100 | 65 | 95 | 100 | – |
+| minimax-m3.1-flash | 90 | 94 | 100 | 98 | 63 | 100 | 100 | 51 | 98 | 100 | – |
+| qwen3.8-flash | 70 | 100 | 100 | 92 | 88 | 98 | 53 | 50 | 95 | 99 | – |
+| beam-free | 93 | 96 | 100 | 85 | 57 | 100 | 100 | 78 | 80 | 100 | 85 |
+| minimax-m3 | 97 Z | 98 | 97 | 85 | 68 | 100 | 100 | 28 | 95 | 98 | – |
+| qwen3.8-max | 57 X | 100 X | 100 | 96 | 40 Z | 98 Z | 99 Z | 80 | 100 | 100 | – |
+| glm-5.3-flash | 20 | 98 | 100 | 85 | 78 | 100 | 100 | 83 | 79 | 100 | – |
+| mimo-v2.6-flash | 0 XZ | 98 | 100 | 100 | 0 XZ | 98 XZ | 53 XZ | 37 Z | 100 | 100 | – |
 
-Z = koşu süre sınırına ulaştı, o ana kadarki puanı sayıldı (14 koşu). X = süre sınırına takıldığı için iki katı süreyle yeniden koşuldu, bu sonuç sayıldı (9 koşu; ilk koşunun puanı panonun Sorunlar sekmesinde). E = elendi. – = koşulmadı.
+Z = koşu süre sınırına ulaştı, o ana kadarki puanı sayıldı (14 koşu). X = süre sınırına takıldığı için iki katı süreyle yeniden koşuldu, bu sonuç sayıldı (10 koşu; ilk koşunun puanı panonun Sorunlar sekmesinde). E = elendi. – = koşulmadı.
 
 ### Eksik koşular
 
-Eksik koşu yok.
+- **qwen4-max:** M10. eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor.
+- **deepseek-v4-pro:** M10. eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor.
+- **glm-5.3:** M10. eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor.
+- **minimax-m3.1-flash:** M10. eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor.
+- **qwen3.8-flash:** M10. eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor.
+- **minimax-m3:** M10. eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor.
+- **qwen3.8-max:** M10. eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor.
+- **glm-5.3-flash:** M10. eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor.
+- **mimo-v2.6-flash:** M10. eksik koşular Go payı yenilendikçe otomatik hatla koşuluyor.
 <!-- /uret:sonuc -->
 
 Puanlar `rapor.oran` kurallarıyla hesaplanır: modül puanı iki dilin ortalamasıdır, her model × modül × dil için son
@@ -351,6 +358,16 @@ Sürüm numarası MAJOR.MINOR.PATCH:
 - MAJOR (2.0.0): sınav değişti — yeni modül ya da zorluk, puanlama değişikliği; puanlar önceki MAJOR sürümle doğrudan kıyaslanmaz.
 - MINOR (1.1.0): yeni model ya da eksik koşular eklendi; sınav aynı, puanlar kıyaslanabilir.
 - PATCH (1.0.1): rapor ya da pano düzeltmesi; sonuçlar aynı.
+
+### v1.2.0 · 8 Aralık 2026 · 6 eksik koşu tamamlandı, 1 koşu iki katı süreyle yeniden koşuldu, M10 Rust eklendi
+
+- Neon medium: M10 (EN, TR) koşuldu.
+- Neon high: M10 (EN, TR) koşuldu.
+- Neon xhigh: M10 (EN, TR) koşuldu.
+- Neon xhigh: süre sınırına takılan M5a EN %0 → %87 iki katı süreyle yeniden koşuldu.
+- M10 Rust karşılaştırmaya eklendi: sıralama yine kritik çekirdekle; M10'u henüz koşulmamış modeller eksik listesinde.
+- Kritik çekirdek: Neon low %97 → %97 (3. → 4.); Neon xhigh %88 → %97 (6. → 3.); deepseek-v4.1-flash %93 → %93 (4. → 5.); qwen4-max %89 → %89 (5. → 6.).
+- Otomatik hatla koşuldu ve yayımlandı (otomatik.py).
 
 ### v1.1.0 · 7 Aralık 2026 · 8 eksik koşu tamamlandı, 9 koşu iki katı süreyle yeniden koşuldu
 
