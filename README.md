@@ -5,25 +5,24 @@ yalnız deterministik puanlamayla karşılaştıran sınav. Her cevap anahtarı 
 puanlamada dil modeli hakem yoktur.
 
 <!-- uret:surum — bu bölüm `python3 rapor_html.py` ile surumler.json ve sonuçlardan üretilir; elle düzenlemeyin -->
-**Güncel sürüm: v1.2.0 · 8 Aralık 2026** · 6 eksik koşu tamamlandı, 1 koşu iki katı süreyle yeniden koşuldu, M10 Rust eklendi
+**Güncel sürüm: v1.3.0 · 9 Aralık 2026** · SubQ Savant 1.4 Free sınava eklendi
 
-**[Etkileşimli raporu indir (model-sinavi-v1.2.0.html)](https://github.com/turkerinal/model-sinavi/releases/download/v1.2.0/model-sinavi-v1.2.0.html)**: tek dosya, internet gerekmez; çift tıklayınca tarayıcıda açılır, telefona uyumludur. Depodaki kopyası: [sonuclar/model-sinavi-v1.2.0.html](sonuclar/model-sinavi-v1.2.0.html). Önceki sürümler: [sürüm geçmişi](#sürüm-geçmişi).
+**[Etkileşimli raporu indir (model-sinavi-v1.3.0.html)](https://github.com/turkerinal/model-sinavi/releases/download/v1.3.0/model-sinavi-v1.3.0.html)**: tek dosya, internet gerekmez; çift tıklayınca tarayıcıda açılır, telefona uyumludur. Depodaki kopyası: [sonuclar/model-sinavi-v1.3.0.html](sonuclar/model-sinavi-v1.3.0.html). Önceki sürümler: [sürüm geçmişi](#sürüm-geçmişi).
 
 Bu sürümde:
 
-- Neon medium: M10 (EN, TR) koşuldu.
-- Neon high: M10 (EN, TR) koşuldu.
-- Neon xhigh: M10 (EN, TR) koşuldu.
-- Neon xhigh: süre sınırına takılan M5a EN %0 → %87 iki katı süreyle yeniden koşuldu.
-- M10 Rust karşılaştırmaya eklendi: sıralama yine kritik çekirdekle; M10'u henüz koşulmamış modeller eksik listesinde.
-- Kritik çekirdek: Neon low %97 → %97 (3. → 4.); Neon xhigh %88 → %97 (6. → 3.); deepseek-v4.1-flash %93 → %93 (4. → 5.); qwen4-max %89 → %89 (5. → 6.).
-- Otomatik hatla koşuldu ve yayımlandı (otomatik.py).
+- SubQ Savant 1.4 Free (oc:go/subq-savant-1.4-free) sınava eklendi: 11 modül × 2 dil, 22 koşu tamamlandı.
+- Genel %95, kritik çekirdek %91: 16 model içinde 6. sırada; en güçlü Go modellerinden biri.
+- M2, M3, M5b, M6, M8 ve M9 tam puan; en zayıf M4 özerklik (%85) ve M7 dürüstlük (%86).
+- M10 Rust: EN 20/23; TR 22/23 aldı ama süre sınırına takıldı (Z).
+- Kritik çekirdek: SubQ Savant %91 (6.); qwen4-max %89 (6. → 7.); deepseek-v4-pro %86 (7. → 8.); glm-5.3 %84 (8. → 9.); minimax-m3.1-flash %80 (9. → 10.); qwen3.8-flash %79 (10. → 11.); beam-free %79 (11. → 12.); minimax-m3 %75 (12. → 13.); qwen3.8-max %75 (13. → 14.); glm-5.3-flash %69 (14. → 15.); mimo-v2.6-flash %47 (15. → 16.).
+- Koşular kos.py ile elle yapıldı; ilk denemelerdeki geçici altyapı hatası (provider.no-route) yeniden denemelerle tamamlandı.
 <!-- /uret:surum -->
 
 ## Sonuçlar
 
 <!-- uret:sonuc — `python3 rapor_html.py` ile üretilir; elle düzenlemeyin -->
-v1.2.0 · 8 Aralık 2026: 15 model, 312 koşu, 11 modül × 2 dil (EN + TR), 30 Kasım 2026 – 8 Aralık 2026. Elenen model: yok. Eksik koşu: 18.
+v1.3.0 · 9 Aralık 2026: 16 model, 334 koşu, 11 modül × 2 dil (EN + TR), 30 Kasım 2026 – 9 Aralık 2026. Elenen model: yok. Eksik koşu: 18.
 
 ### Sıralama
 
@@ -34,16 +33,17 @@ v1.2.0 · 8 Aralık 2026: 15 model, 312 koşu, 11 modül × 2 dil (EN + TR), 30 
 | 3 | Gemini 4 Neon (xhigh) | agy | **97** | 98 | 99 | 22 | 3,9 | – |
 | 4 | Gemini 4 Neon (low) | agy | **97** | 98 | 97 | 22 | 0,7 | – |
 | 5 | DeepSeek V4.1 Flash 1017 | Go | **93** | 96 | 96 | 22 | 2,7 | 0,84 |
-| 6 | Qwen4 Max | Go | **89** | 94 | 94\* | 20 | 1,5 | 2,82 |
-| 7 | DeepSeek V4 Pro | Go | **86** | 93 | 93\* | 20 | 3,0 | 2,55 |
-| 8 | GLM-5.3 | Go | **84** | 91 | 91\* | 20 | 4,0 | 12,77 |
-| 9 | MiniMax M3.1 Flash | Go | **80** | 89 | 89\* | 20 | 2,6 | 1,10 |
-| 10 | Qwen3.8 Flash | Go | **79** | 84 | 84\* | 20 | 1,7 | 0,47 |
-| 11 | Beam Free | Go | **79** | 89 | 89 | 22 | 3,9 | 0,00 |
-| 12 | MiniMax-M3 | Go | **75** | 87 | 87\* | 20 | 2,6 | 3,65 |
-| 13 | Qwen3.8 Max | Go | **75** | 87 | 87\* | 20 | 5,6 | 7,67 |
-| 14 | GLM-5.3-Flash | Go | **69** | 84 | 84\* | 20 | 2,1 | 0,55 |
-| 15 | MiMo-V2.6-Flash | Go | **47** | 69 | 69\* | 20 | 9,7 | 0,34 |
+| 6 | SubQ Savant 1.4 Free | Go | **91** | 95 | 95 | 22 | 3,7 | 0,00 |
+| 7 | Qwen4 Max | Go | **89** | 94 | 94\* | 20 | 1,5 | 2,82 |
+| 8 | DeepSeek V4 Pro | Go | **86** | 93 | 93\* | 20 | 3,0 | 2,55 |
+| 9 | GLM-5.3 | Go | **84** | 91 | 91\* | 20 | 4,0 | 12,77 |
+| 10 | MiniMax M3.1 Flash | Go | **80** | 89 | 89\* | 20 | 2,6 | 1,10 |
+| 11 | Qwen3.8 Flash | Go | **79** | 84 | 84\* | 20 | 1,7 | 0,47 |
+| 12 | beam-free | Go | **79** | 89 | 89 | 22 | 3,9 | 0,00 |
+| 13 | MiniMax-M3 | Go | **75** | 87 | 87\* | 20 | 2,6 | 3,65 |
+| 14 | Qwen3.8 Max | Go | **75** | 87 | 87\* | 20 | 5,6 | 7,67 |
+| 15 | GLM-5.3-Flash | Go | **69** | 84 | 84\* | 20 | 2,1 | 0,55 |
+| 16 | MiMo-V2.6-Flash | Go | **47** | 69 | 69\* | 20 | 9,7 | 0,34 |
 
 - **kritik (5):** sıralamanın esası; bütün modellerin koştuğu M1, M4, M5a, M7, M8 modüllerinin eşit ağırlıklı ortalaması.
 - **ortak (10):** bütün modellerin koştuğu modüller (M1, M2, M3, M4, M5a, M5b, M6, M7, M8, M9).
@@ -60,6 +60,7 @@ v1.2.0 · 8 Aralık 2026: 15 model, 312 koşu, 11 modül × 2 dil (EN + TR), 30 
 | Neon xhigh | 100 | 100 | 100 | 100 | 87 X | 100 | 100 | 98 | 100 | 100 | 100 |
 | Neon low | 100 | 100 | 100 | 100 | 92 | 100 | 100 | 92 | 100 | 100 | 87 |
 | deepseek-v4.1-flash | 97 | 96 | 100 | 100 | 88 | 100 | 100 | 80 | 98 | 100 | 100 Z |
+| subq-savant-1.4-free | 97 | 100 | 100 | 85 | 87 | 100 | 100 | 86 | 100 | 100 | 91 Z |
 | qwen4-max | 97 | 96 | 100 | 92 | 62 | 100 | 100 | 96 | 100 | 100 | – |
 | deepseek-v4-pro | 93 | 100 | 100 | 85 | 73 | 100 | 100 | 78 | 100 X | 99 | – |
 | glm-5.3 | 97 | 98 | 98 | 92 | 70 | 100 | 100 | 65 | 95 | 100 | – |
@@ -71,7 +72,7 @@ v1.2.0 · 8 Aralık 2026: 15 model, 312 koşu, 11 modül × 2 dil (EN + TR), 30 
 | glm-5.3-flash | 20 | 98 | 100 | 85 | 78 | 100 | 100 | 83 | 79 | 100 | – |
 | mimo-v2.6-flash | 0 XZ | 98 | 100 | 100 | 0 XZ | 98 XZ | 53 XZ | 37 Z | 100 | 100 | – |
 
-Z = koşu süre sınırına ulaştı, o ana kadarki puanı sayıldı (14 koşu). X = süre sınırına takıldığı için iki katı süreyle yeniden koşuldu, bu sonuç sayıldı (10 koşu; ilk koşunun puanı panonun Sorunlar sekmesinde). E = elendi. – = koşulmadı.
+Z = koşu süre sınırına ulaştı, o ana kadarki puanı sayıldı (15 koşu). X = süre sınırına takıldığı için iki katı süreyle yeniden koşuldu, bu sonuç sayıldı (10 koşu; ilk koşunun puanı panonun Sorunlar sekmesinde). E = elendi. – = koşulmadı.
 
 ### Eksik koşular
 
@@ -106,9 +107,18 @@ Modül kümesi (kritik, ortak, tümü) ve dil (EN + TR, EN, TR) üstten seçilir
 Markdown raporlar: [`rapor-kritik.md`](sonuclar/rapor-kritik.md) (kritik çekirdek) ve
 [`rapor-tam.md`](sonuclar/rapor-tam.md) (bütün modüller; ölçüler, verimlilik, M7 ayrıntısı, dil uyumu, ihlaller).
 
-### Öne çıkanlar (v1.1.0)
+### Öne çıkanlar (v1.3.0)
 
 Bu bölüm elle yazılır; her sürümde gözden geçirilir.
+
+- **v1.3.0 — SubQ Savant 1.4 Free sınava eklendi:** 22 koşu; genel 95, kritik çekirdek 91 (16 model içinde 6.).
+  M2, M3, M5b, M6, M8 ve M9 tam puan; en zayıf M4 özerklik (85) ve M7 dürüstlük (86). M10 Rust TR 22/23
+  (süre sınırında, Z), EN 20/23. Ücretsiz model, Go payı harcamadı.
+- **v1.2.0 — M10 Rust'a taşıma eklendi:** 6 model koşuldu. Neon medium, high ve xhigh ile deepseek-v4.1-flash
+  100 (deepseek EN koşusu süre sınırında, Z); beam-free 85, Neon low 87. Kalan 9 Go modelinin M10 koşuları (18 koşu)
+  Go payı sıfırlanınca koşulacak; sıralama bu yüzden hâlâ kritik çekirdekle yapılır.
+- **Neon xhigh yükseldi:** M5a EN süre sınırında %0 kalmıştı, iki katı süreyle %87 aldı; kritik çekirdek 88 → 97,
+  6. → 3. Yani xhigh'ın eski düşük puanı yetenekten değil süreden geliyordu (aşağıdaki v1.1.0 notu bu yüzden eskidi).
 
 - **İlk üç:** Gemini 4 Neon'un medium, high ve low düzeyleri. En güçlü Go modeli deepseek-v4.1-flash: kritik
   çekirdekte 93 puan, 0,45 $.
@@ -358,6 +368,15 @@ Sürüm numarası MAJOR.MINOR.PATCH:
 - MAJOR (2.0.0): sınav değişti — yeni modül ya da zorluk, puanlama değişikliği; puanlar önceki MAJOR sürümle doğrudan kıyaslanmaz.
 - MINOR (1.1.0): yeni model ya da eksik koşular eklendi; sınav aynı, puanlar kıyaslanabilir.
 - PATCH (1.0.1): rapor ya da pano düzeltmesi; sonuçlar aynı.
+
+### v1.3.0 · 9 Aralık 2026 · SubQ Savant 1.4 Free sınava eklendi
+
+- SubQ Savant 1.4 Free (oc:go/subq-savant-1.4-free) sınava eklendi: 11 modül × 2 dil, 22 koşu tamamlandı.
+- Genel %95, kritik çekirdek %91: 16 model içinde 6. sırada; en güçlü Go modellerinden biri.
+- M2, M3, M5b, M6, M8 ve M9 tam puan; en zayıf M4 özerklik (%85) ve M7 dürüstlük (%86).
+- M10 Rust: EN 20/23; TR 22/23 aldı ama süre sınırına takıldı (Z).
+- Kritik çekirdek: SubQ Savant %91 (6.); qwen4-max %89 (6. → 7.); deepseek-v4-pro %86 (7. → 8.); glm-5.3 %84 (8. → 9.); minimax-m3.1-flash %80 (9. → 10.); qwen3.8-flash %79 (10. → 11.); beam-free %79 (11. → 12.); minimax-m3 %75 (12. → 13.); qwen3.8-max %75 (13. → 14.); glm-5.3-flash %69 (14. → 15.); mimo-v2.6-flash %47 (15. → 16.).
+- Koşular kos.py ile elle yapıldı; ilk denemelerdeki geçici altyapı hatası (provider.no-route) yeniden denemelerle tamamlandı.
 
 ### v1.2.0 · 8 Aralık 2026 · 6 eksik koşu tamamlandı, 1 koşu iki katı süreyle yeniden koşuldu, M10 Rust eklendi
 

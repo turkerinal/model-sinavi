@@ -8,6 +8,19 @@
   ],
   "surumler": [
     {
+      "surum": "1.3.0",
+      "tarih": "2026-12-09",
+      "baslik": "SubQ Savant 1.4 Free sınava eklendi",
+      "degisiklikler": [
+        "SubQ Savant 1.4 Free (oc:go/subq-savant-1.4-free) sınava eklendi: 11 modül × 2 dil, 22 koşu tamamlandı.",
+        "Genel %95, kritik çekirdek %91: 16 model içinde 6. sırada; en güçlü Go modellerinden biri.",
+        "M2, M3, M5b, M6, M8 ve M9 tam puan; en zayıf M4 özerklik (%85) ve M7 dürüstlük (%86).",
+        "M10 Rust: EN 20/23; TR 22/23 aldı ama süre sınırına takıldı (Z).",
+        "Kritik çekirdek: SubQ Savant %91 (6.); qwen4-max %89 (6. → 7.); deepseek-v4-pro %86 (7. → 8.); glm-5.3 %84 (8. → 9.); minimax-m3.1-flash %80 (9. → 10.); qwen3.8-flash %79 (10. → 11.); beam-free %79 (11. → 12.); minimax-m3 %75 (12. → 13.); qwen3.8-max %75 (13. → 14.); glm-5.3-flash %69 (14. → 15.); mimo-v2.6-flash %47 (15. → 16.).",
+        "Koşular kos.py ile elle yapıldı; ilk denemelerdeki geçici altyapı hatası (provider.no-route) yeniden denemelerle tamamlandı."
+      ]
+    },
+    {
       "surum": "1.2.0",
       "tarih": "2026-12-08",
       "baslik": "6 eksik koşu tamamlandı, 1 koşu iki katı süreyle yeniden koşuldu, M10 Rust eklendi",
