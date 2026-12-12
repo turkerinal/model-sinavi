@@ -8,6 +8,22 @@
   ],
   "surumler": [
     {
+      "surum": "1.4.0",
+      "tarih": "2026-12-11",
+      "baslik": "Claude Opus 5.5 (orta efor) sınava eklendi",
+      "degisiklikler": [
+        "Claude Opus 5.5 (claude:claude-opus-5-5, orta efor) sınava eklendi: 11 modül × 2 dil, 22 koşunun tamamı puanlandı.",
+        "Genel %98: 17 model içinde 4. sırada; M2, M3, M5b, M6, M8 ve M9 tam puan, M1 %97, M4 %98, M7 %98, M10 %98.",
+        "En zayıf modül M5a Godot bilgi (%90): TR 29/30 ama EN 25/30 (iki bilgi maddesi yanlış).",
+        "Kritik çekirdek %96 (5.): M1 %97, M4 %98, M5a %90, M7 %98, M8 %100; Neon medium %98, high/xhigh/low %97'nin arkasında.",
+        "M10 Rust %98: EN 23/23 (42× ve 912× hız); TR 22/23, tek puan kullanılmayan fonksiyon uyarısında (K2); süre sınırına takıldığı için iki katı süreyle yeniden koşuldu (X).",
+        "İlk M10 TR denemesi (11 Aralık 20:40) 5 saatlik Claude kotası dolduğu için başlamadan kesildi; kota sıfırlanınca 12 Aralık 01:30'da tamamlandı.",
+        "Düzeltme: claude akışındaki bilgilendirici rate_limit_event ve token sayıları (ör. 429) kota kanıtı sayılıyordu; çalışan koşu yanlış 'kota doldu' işaretleniyordu (kos.py, regresyon testi eklendi).",
+        "Maliyet: 22 koşunun CLI bildirdiği toplam 15,70 $ (abonelikte varsayımsal); süre 80,5 dk.",
+        "Model kimliği kurulu Claude Code 2.1.340 ile doğrulandı (claude-opus-5-5, --effort medium)."
+      ]
+    },
+    {
       "surum": "1.3.0",
       "tarih": "2026-12-09",
       "baslik": "SubQ Savant 1.4 Free sınava eklendi",

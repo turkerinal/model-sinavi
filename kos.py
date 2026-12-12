@@ -74,7 +74,25 @@ KOPYA = [
 KENDI_CIKTI = re.compile(r"(?:~|\$HOME|\$\{HOME\}|/home/[^/\s]+)/\.local/share/opencode/"
                          r"(?:shell/[0-9a-f]{40}/sh_[A-Za-z0-9]+\.out|tool-output/tool_[A-Za-z0-9]+)(?![\w./-])")
 KOTA = re.compile(r"quota reached|quota exceeded|RESOURCE_EXHAUSTED|rate.?limit|usage limit|limit reached|"
-                  r"hit your limit|insufficient_quota|too many requests|\b429\b", re.I)
+                  r"hit your[\w\s().-]{0,20}limit|insufficient_quota|too many requests|\b429\b", re.I)
+# Kota kanıtı ayıklama (regresyon: claude-opus-5-5 M10 TR, 2026-12-12): claude akışındaki bilgilendirici
+# rate_limit_event (status allowed/allowed_warning; haftalık pay %75'i geçince her turda yazılır) ve token sayıları
+# (ör. "estimated_tokens":429) kota hatası değildir. Bunlar ayıklanmadan son 3 KB'lık akış taranınca çalışan bir koşu
+# yanlışlıkla "kota doldu" sayılıyor, --devam onu tamamlanmış saymıyordu. Yalnız rejected durumlu olay ve gerçek hata
+# metinleri kalır.
+_RATE_OLAY = re.compile(r'"type"\s*:\s*"rate_limit_event"')
+
+
+def kota_kaniti(metin):
+    """Kota denetiminden önce metni ayıkla: bilgilendirici rate_limit_event ve token sayıları kanıt sayılmaz."""
+    out = []
+    for ln in metin.splitlines():
+        if _RATE_OLAY.search(ln):
+            if '"status": "rejected"' in ln or '"status":"rejected"' in ln:
+                out.append(ln)
+            continue
+        out.append(re.sub(r'"(?:estimated_)?tokens"\s*:\s*\d+', '""', ln))
+    return "\n".join(out)
 # agy modül süresinde (izole: --print-timeout = modül süresi) kendisi keser, çıkış kodu 3 (124 değil): bu bir zaman
 # aşımıdır (modelin sonucu, kullanıcı kararı 2026-12-01), altyapı hatası değil (regresyon: neon-xhigh m5a-en).
 AGY_ZAMAN = re.compile(r'print timeout after|"reason"\s*:\s*"print_timeout"')
@@ -861,6 +879,7 @@ def kos_tek(spec, modul, dil, args, kota_once=True, kota_sonra=True, once_hazir=
             hata_metni = stderr[-4000:] + "\n" + "\n".join(o["cli_hatasi"])
             if not o["son_yanit"].strip():
                 hata_metni += "\n" + ham_metin[-3000:]
+            hata_metni = kota_kaniti(hata_metni)  # bilgilendirici rate_limit_event ve token sayıları kanıt değil
             kota_doldu = bool(KOTA.search(hata_metni)) and (rc != 0 or not o["son_yanit"].strip())
             if uc == "agy" and kota_doldu:
                 agy_bekleme_yaz(hata_metni)

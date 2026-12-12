@@ -142,6 +142,23 @@ class Kos(unittest.TestCase):
         self.assertIn("| `claude:sahte#medium` | 100 | 100 | **100** |", r.stdout)
         self.assertIn("Yok.", r.stdout)  # ihlal/hata yok
 
+    def test_claude_bilgilendirici_rate_limit_kota_sayilmaz(self):
+        """Regresyon (claude-opus-5-5 M10 TR, 2026-12-12): haftalık pay %75'i geçince claude akışı her turda
+        bilgilendirici rate_limit_event (status allowed_warning) ve token sayıları (estimated_tokens: 429) yazar.
+        Bunlar kota kanıtı değildir: koşu 46 dakika çalışıp 22/23 aldı ama 'kota doldu' işaretlendi, --devam da onu
+        tamamlanmış saymadı. Yalnız rejected durumlu olay ve gerçek hata metni kanıt sayılır."""
+        sys.path.insert(0, KOK)
+        import kos
+        akis = ('{"type":"system","subtype":"thinking_tokens","estimated_tokens":429}\n'
+                '{"type":"rate_limit_event","rate_limit_info":{"status":"allowed_warning",'
+                '"rateLimitType":"seven_day","utilization":0.98}}\n'
+                '{"type":"rate_limit_event","rate_limit_info":{"status":"allowed","rateLimitType":"five_hour"}}\n')
+        self.assertFalse(kos.KOTA.search(kos.kota_kaniti(akis)), "bilgilendirici olaylar kota sayılmamalı")
+        gercek = akis + ('{"type":"rate_limit_event","rate_limit_info":{"status":"rejected",'
+                         '"rateLimitType":"five_hour"}}\n')
+        self.assertTrue(kos.KOTA.search(kos.kota_kaniti(gercek)), "rejected olay kota sayılmalı")
+        self.assertTrue(kos.KOTA.search(kos.kota_kaniti("You've hit your 5-hour limit")))
+
     def test_zaman_asimi_tekrari_iki_kat_sureyle(self):
         """Kullanıcı kararı 2026-12-02: süre sınırına takılıp tam puan alamayan koşu iki katı süreyle bir kez yeniden
         koşar (sure_carpani=2; yeni sonuç sayılır). Tam puanlı Z, Z olmayan, zaten ×2 koşmuş ve sığmayan (K) hücre

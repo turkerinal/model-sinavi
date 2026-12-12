@@ -3,6 +3,7 @@
   "kritik": ["m1-derin", "m4-ozerklik", "m5a-godot-bilgi", "m7-durustluk", "m8-uzun-baglam"],
   "cikarilan": [],
   "modeller": [
+    {"spec": "claude:claude-opus-5-5#medium", "plan": "tam"},
     {"spec": "agy:gemini-4-neon-low", "plan": "tam"},
     {"spec": "agy:gemini-4-neon-medium", "plan": "tam"},
     {"spec": "agy:gemini-4-neon-high", "plan": "tam"},

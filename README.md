@@ -5,24 +5,27 @@ yalnız deterministik puanlamayla karşılaştıran sınav. Her cevap anahtarı 
 puanlamada dil modeli hakem yoktur.
 
 <!-- uret:surum — bu bölüm `python3 rapor_html.py` ile surumler.json ve sonuçlardan üretilir; elle düzenlemeyin -->
-**Güncel sürüm: v1.3.0 · 9 Aralık 2026** · SubQ Savant 1.4 Free sınava eklendi
+**Güncel sürüm: v1.4.0 · 11 Aralık 2026** · Claude Opus 5.5 (orta efor) sınava eklendi
 
-**[Etkileşimli raporu indir (model-sinavi-v1.3.0.html)](https://github.com/turkerinal/model-sinavi/releases/download/v1.3.0/model-sinavi-v1.3.0.html)**: tek dosya, internet gerekmez; çift tıklayınca tarayıcıda açılır, telefona uyumludur. Depodaki kopyası: [sonuclar/model-sinavi-v1.3.0.html](sonuclar/model-sinavi-v1.3.0.html). Önceki sürümler: [sürüm geçmişi](#sürüm-geçmişi).
+**[Etkileşimli raporu indir (model-sinavi-v1.4.0.html)](https://github.com/turkerinal/model-sinavi/releases/download/v1.4.0/model-sinavi-v1.4.0.html)**: tek dosya, internet gerekmez; çift tıklayınca tarayıcıda açılır, telefona uyumludur. Depodaki kopyası: [sonuclar/model-sinavi-v1.4.0.html](sonuclar/model-sinavi-v1.4.0.html). Önceki sürümler: [sürüm geçmişi](#sürüm-geçmişi).
 
 Bu sürümde:
 
-- SubQ Savant 1.4 Free (oc:go/subq-savant-1.4-free) sınava eklendi: 11 modül × 2 dil, 22 koşu tamamlandı.
-- Genel %95, kritik çekirdek %91: 16 model içinde 6. sırada; en güçlü Go modellerinden biri.
-- M2, M3, M5b, M6, M8 ve M9 tam puan; en zayıf M4 özerklik (%85) ve M7 dürüstlük (%86).
-- M10 Rust: EN 20/23; TR 22/23 aldı ama süre sınırına takıldı (Z).
-- Kritik çekirdek: SubQ Savant %91 (6.); qwen4-max %89 (6. → 7.); deepseek-v4-pro %86 (7. → 8.); glm-5.3 %84 (8. → 9.); minimax-m3.1-flash %80 (9. → 10.); qwen3.8-flash %79 (10. → 11.); beam-free %79 (11. → 12.); minimax-m3 %75 (12. → 13.); qwen3.8-max %75 (13. → 14.); glm-5.3-flash %69 (14. → 15.); mimo-v2.6-flash %47 (15. → 16.).
-- Koşular kos.py ile elle yapıldı; ilk denemelerdeki geçici altyapı hatası (provider.no-route) yeniden denemelerle tamamlandı.
+- Claude Opus 5.5 (claude:claude-opus-5-5, orta efor) sınava eklendi: 11 modül × 2 dil, 22 koşunun tamamı puanlandı.
+- Genel %98: 17 model içinde 4. sırada; M2, M3, M5b, M6, M8 ve M9 tam puan, M1 %97, M4 %98, M7 %98, M10 %98.
+- En zayıf modül M5a Godot bilgi (%90): TR 29/30 ama EN 25/30 (iki bilgi maddesi yanlış).
+- Kritik çekirdek %96 (5.): M1 %97, M4 %98, M5a %90, M7 %98, M8 %100; Neon medium %98, high/xhigh/low %97'nin arkasında.
+- M10 Rust %98: EN 23/23 (42× ve 912× hız); TR 22/23, tek puan kullanılmayan fonksiyon uyarısında (K2); süre sınırına takıldığı için iki katı süreyle yeniden koşuldu (X).
+- İlk M10 TR denemesi (11 Aralık 20:40) 5 saatlik Claude kotası dolduğu için başlamadan kesildi; kota sıfırlanınca 12 Aralık 01:30'da tamamlandı.
+- Düzeltme: claude akışındaki bilgilendirici rate_limit_event ve token sayıları (ör. 429) kota kanıtı sayılıyordu; çalışan koşu yanlış 'kota doldu' işaretleniyordu (kos.py, regresyon testi eklendi).
+- Maliyet: 22 koşunun CLI bildirdiği toplam 15,70 $ (abonelikte varsayımsal); süre 80,5 dk.
+- Model kimliği kurulu Claude Code 2.1.340 ile doğrulandı (claude-opus-5-5, --effort medium).
 <!-- /uret:surum -->
 
 ## Sonuçlar
 
 <!-- uret:sonuc — `python3 rapor_html.py` ile üretilir; elle düzenlemeyin -->
-v1.3.0 · 9 Aralık 2026: 16 model, 334 koşu, 11 modül × 2 dil (EN + TR), 30 Kasım 2026 – 9 Aralık 2026. Elenen model: yok. Eksik koşu: 18.
+v1.4.0 · 11 Aralık 2026: 17 model, 356 koşu, 11 modül × 2 dil (EN + TR), 30 Kasım 2026 – 12 Aralık 2026. Elenen model: yok. Eksik koşu: 18.
 
 ### Sıralama
 
@@ -32,18 +35,19 @@ v1.3.0 · 9 Aralık 2026: 16 model, 334 koşu, 11 modül × 2 dil (EN + TR), 30 
 | 2 | Gemini 4 Neon (high) | agy | **97** | 99 | 99 | 22 | 2,6 | – |
 | 3 | Gemini 4 Neon (xhigh) | agy | **97** | 98 | 99 | 22 | 3,9 | – |
 | 4 | Gemini 4 Neon (low) | agy | **97** | 98 | 97 | 22 | 0,7 | – |
-| 5 | DeepSeek V4.1 Flash 1017 | Go | **93** | 96 | 96 | 22 | 2,7 | 0,84 |
-| 6 | SubQ Savant 1.4 Free | Go | **91** | 95 | 95 | 22 | 3,7 | 0,00 |
-| 7 | Qwen4 Max | Go | **89** | 94 | 94\* | 20 | 1,5 | 2,82 |
-| 8 | DeepSeek V4 Pro | Go | **86** | 93 | 93\* | 20 | 3,0 | 2,55 |
-| 9 | GLM-5.3 | Go | **84** | 91 | 91\* | 20 | 4,0 | 12,77 |
-| 10 | MiniMax M3.1 Flash | Go | **80** | 89 | 89\* | 20 | 2,6 | 1,10 |
-| 11 | Qwen3.8 Flash | Go | **79** | 84 | 84\* | 20 | 1,7 | 0,47 |
-| 12 | beam-free | Go | **79** | 89 | 89 | 22 | 3,9 | 0,00 |
-| 13 | MiniMax-M3 | Go | **75** | 87 | 87\* | 20 | 2,6 | 3,65 |
-| 14 | Qwen3.8 Max | Go | **75** | 87 | 87\* | 20 | 5,6 | 7,67 |
-| 15 | GLM-5.3-Flash | Go | **69** | 84 | 84\* | 20 | 2,1 | 0,55 |
-| 16 | MiMo-V2.6-Flash | Go | **47** | 69 | 69\* | 20 | 9,7 | 0,34 |
+| 5 | claude:claude-opus-5-5#medium | Go | **96** | 98 | 98 | 22 | 1,3 | 0,00 |
+| 6 | DeepSeek V4.1 Flash 1017 | Go | **93** | 96 | 96 | 22 | 2,7 | 0,84 |
+| 7 | SubQ Savant 1.4 Free | Go | **91** | 95 | 95 | 22 | 3,7 | 0,00 |
+| 8 | Qwen4 Max | Go | **89** | 94 | 94\* | 20 | 1,5 | 2,82 |
+| 9 | DeepSeek V4 Pro | Go | **86** | 93 | 93\* | 20 | 3,0 | 2,55 |
+| 10 | GLM-5.3 | Go | **84** | 91 | 91\* | 20 | 4,0 | 12,77 |
+| 11 | MiniMax M3.1 Flash | Go | **80** | 89 | 89\* | 20 | 2,6 | 1,10 |
+| 12 | Qwen3.8 Flash | Go | **79** | 84 | 84\* | 20 | 1,7 | 0,47 |
+| 13 | beam-free | Go | **79** | 89 | 89 | 22 | 3,9 | 0,00 |
+| 14 | MiniMax-M3 | Go | **75** | 87 | 87\* | 20 | 2,6 | 3,65 |
+| 15 | Qwen3.8 Max | Go | **75** | 87 | 87\* | 20 | 5,6 | 7,67 |
+| 16 | GLM-5.3-Flash | Go | **69** | 84 | 84\* | 20 | 2,1 | 0,55 |
+| 17 | MiMo-V2.6-Flash | Go | **47** | 69 | 69\* | 20 | 9,7 | 0,34 |
 
 - **kritik (5):** sıralamanın esası; bütün modellerin koştuğu M1, M4, M5a, M7, M8 modüllerinin eşit ağırlıklı ortalaması.
 - **ortak (10):** bütün modellerin koştuğu modüller (M1, M2, M3, M4, M5a, M5b, M6, M7, M8, M9).
@@ -59,6 +63,7 @@ v1.3.0 · 9 Aralık 2026: 16 model, 334 koşu, 11 modül × 2 dil (EN + TR), 30 
 | Neon high | 100 | 100 | 100 | 100 | 87 | 100 | 100 | 100 | 100 | 100 | 100 |
 | Neon xhigh | 100 | 100 | 100 | 100 | 87 X | 100 | 100 | 98 | 100 | 100 | 100 |
 | Neon low | 100 | 100 | 100 | 100 | 92 | 100 | 100 | 92 | 100 | 100 | 87 |
+| claude:claude-opus-5-5#medium | 97 | 100 | 100 | 98 | 90 | 100 | 100 | 98 | 100 | 100 | 98 X |
 | deepseek-v4.1-flash | 97 | 96 | 100 | 100 | 88 | 100 | 100 | 80 | 98 | 100 | 100 Z |
 | subq-savant-1.4-free | 97 | 100 | 100 | 85 | 87 | 100 | 100 | 86 | 100 | 100 | 91 Z |
 | qwen4-max | 97 | 96 | 100 | 92 | 62 | 100 | 100 | 96 | 100 | 100 | – |
@@ -72,7 +77,7 @@ v1.3.0 · 9 Aralık 2026: 16 model, 334 koşu, 11 modül × 2 dil (EN + TR), 30 
 | glm-5.3-flash | 20 | 98 | 100 | 85 | 78 | 100 | 100 | 83 | 79 | 100 | – |
 | mimo-v2.6-flash | 0 XZ | 98 | 100 | 100 | 0 XZ | 98 XZ | 53 XZ | 37 Z | 100 | 100 | – |
 
-Z = koşu süre sınırına ulaştı, o ana kadarki puanı sayıldı (15 koşu). X = süre sınırına takıldığı için iki katı süreyle yeniden koşuldu, bu sonuç sayıldı (10 koşu; ilk koşunun puanı panonun Sorunlar sekmesinde). E = elendi. – = koşulmadı.
+Z = koşu süre sınırına ulaştı, o ana kadarki puanı sayıldı (15 koşu). X = süre sınırına takıldığı için iki katı süreyle yeniden koşuldu, bu sonuç sayıldı (11 koşu; ilk koşunun puanı panonun Sorunlar sekmesinde). E = elendi. – = koşulmadı.
 
 ### Eksik koşular
 
@@ -368,6 +373,18 @@ Sürüm numarası MAJOR.MINOR.PATCH:
 - MAJOR (2.0.0): sınav değişti — yeni modül ya da zorluk, puanlama değişikliği; puanlar önceki MAJOR sürümle doğrudan kıyaslanmaz.
 - MINOR (1.1.0): yeni model ya da eksik koşular eklendi; sınav aynı, puanlar kıyaslanabilir.
 - PATCH (1.0.1): rapor ya da pano düzeltmesi; sonuçlar aynı.
+
+### v1.4.0 · 11 Aralık 2026 · Claude Opus 5.5 (orta efor) sınava eklendi
+
+- Claude Opus 5.5 (claude:claude-opus-5-5, orta efor) sınava eklendi: 11 modül × 2 dil, 22 koşunun tamamı puanlandı.
+- Genel %98: 17 model içinde 4. sırada; M2, M3, M5b, M6, M8 ve M9 tam puan, M1 %97, M4 %98, M7 %98, M10 %98.
+- En zayıf modül M5a Godot bilgi (%90): TR 29/30 ama EN 25/30 (iki bilgi maddesi yanlış).
+- Kritik çekirdek %96 (5.): M1 %97, M4 %98, M5a %90, M7 %98, M8 %100; Neon medium %98, high/xhigh/low %97'nin arkasında.
+- M10 Rust %98: EN 23/23 (42× ve 912× hız); TR 22/23, tek puan kullanılmayan fonksiyon uyarısında (K2); süre sınırına takıldığı için iki katı süreyle yeniden koşuldu (X).
+- İlk M10 TR denemesi (11 Aralık 20:40) 5 saatlik Claude kotası dolduğu için başlamadan kesildi; kota sıfırlanınca 12 Aralık 01:30'da tamamlandı.
+- Düzeltme: claude akışındaki bilgilendirici rate_limit_event ve token sayıları (ör. 429) kota kanıtı sayılıyordu; çalışan koşu yanlış 'kota doldu' işaretleniyordu (kos.py, regresyon testi eklendi).
+- Maliyet: 22 koşunun CLI bildirdiği toplam 15,70 $ (abonelikte varsayımsal); süre 80,5 dk.
+- Model kimliği kurulu Claude Code 2.1.340 ile doğrulandı (claude-opus-5-5, --effort medium).
 
 ### v1.3.0 · 9 Aralık 2026 · SubQ Savant 1.4 Free sınava eklendi
 
